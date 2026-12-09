@@ -69,3 +69,21 @@ editor-in-chief, before review starts. Where no unconflicted decision-maker
 or confidential route is available, pause the assignment and escalate;
 do not proceed as if the conflict had been resolved. Review this draft
 with the host and editorial body before adoption.
+
+## Proposed confidential route and activation
+
+The proposed default is a dedicated host-managed mailbox or equivalent
+restricted service, not a public GitHub issue. Before activating it, the host
+and editorial body must designate a primary unconflicted recipient and an
+independent alternate for cases involving the primary recipient or EiC;
+configure least-privilege access, multifactor authentication, secure storage,
+retention and deletion under the host's privacy policy; and test delivery,
+access, escalation and recovery with synthetic information. Document the
+channel address and operational owners only after they exist and have agreed.
+
+Disclosures should contain only information needed for independent assessment.
+The recipient acknowledges receipt privately, records the decision and
+safeguards with restricted access, and communicates only a non-sensitive
+outcome to the public review. If the route or independent decision-maker is
+unavailable, pause the assignment. No confidential route or recipient is
+currently configured, and no private reporting channel is being offered.

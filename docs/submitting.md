@@ -56,8 +56,9 @@ The technical sections must give enough context to assess the contribution,
 reasoning, evidence and limitations, not merely assert that documentation
 exists. Detailed source files, BOMs, procedures and data remain in the
 repository and are reviewed there. This is a proposed adaptation of the
-short-paper model, not an indexing requirement. Final length, article types
-and metadata schema will be set after the editorial and manuscript pilots.
+short-paper model, not an indexing requirement. The limits and metadata
+below are agreed for drafting but remain subject to editorial and host
+approval; no automated enforcement or submission service is available.
 For a review, describe the research question, search and selection methods,
 sources, comparative criteria, synthesis and limitations; provide supporting
 materials when applicable and lawful.
@@ -68,9 +69,9 @@ The following Markdown files are copyable starting points, inspired by the
 JOSS ``paper.md`` approach. Choose the contribution type, copy the file to
 your own working materials as ``paper.md``, replace the placeholders and
 provide a ``paper.bib`` bibliography. Indicate non-applicable sections with
-a reason. These are editorial drafts, not tested JOSH compiler inputs or
-permission to submit; the final metadata schema and renderer remain to be
-validated.
+a reason. These are editorial drafts, not permission to submit. The upstream
+renderer can be used for compatibility tests only; the JOSH renderer and
+metadata integration are not yet operational.
 
 - [Hardware metapaper](templates/hardware-metapaper.md) —
   {download}`download Markdown <templates/hardware-metapaper.md>`
@@ -80,6 +81,48 @@ validated.
   {download}`download Markdown <templates/hardware-protocol.md>`
 - [Critical review](templates/hardware-review.md) —
   {download}`download Markdown <templates/hardware-review.md>`
+
+### Length
+
+For hardware metapapers and hardware-focused datasets and protocols, use
+**750–3,000 words**. For critical reviews, use **1,500–5,000 words**.
+Count the summary, main text, declarations and acknowledgements; exclude the
+title and YAML metadata, reference list, figure and table captions, and table
+cells. Include essential evidence in the article and use the repository for
+detailed methods and build documentation. Editors must check the count
+manually until a JOSH-specific counter is validated.
+
+### Manuscript metadata
+
+Put YAML metadata between the opening ``---`` lines of ``paper.md``:
+
+- ``title``: a descriptive plain-text title.
+- ``abstract``: a concise summary for a non-specialist, included in the word
+  count and stored in metadata so it can also appear in JATS. Do not duplicate
+  the same abstract in a separate body section.
+- ``contribution_type``: one of ``hardware-metapaper``, ``hardware-dataset``,
+  ``hardware-protocol`` or ``hardware-review``. This field is a JOSH
+  editorial requirement; upstream Inara does not automatically implement it.
+- ``tags``: three to six distinct research-relevant keywords.
+- ``authors``: all authors' names and affiliation indices, with exactly one
+  corresponding author marked ``corresponding: true``. Authors may include
+  an ``orcid`` identifier.
+- ``affiliations``: an indexed institution and country for each author;
+  independent authors may state “Independent researcher” and country.
+- ``date``: draft date in the format ``10 December 2026``; production must
+  replace it with the actual publication date before publication.
+- ``bibliography``: the relative path to the BibTeX file, normally ``paper.bib``.
+
+Include references as Pandoc citations such as ``[@reference-key]`` and a
+``References`` heading. Put contribution-specific versions, licences, data
+availability, reproduction status and declarations in the manuscript body
+as shown by the selected template; do not put email addresses or confidential
+conflict details in the public manuscript or repository. Corresponding-author
+contact information must be collected separately through a suitable private
+channel before real submissions can open. The publication workflow must
+decide and obtain any necessary consent for public contact metadata; the
+upstream JATS test emitted an empty corresponding-author email element and
+is not a publication-ready JOSH record.
 
 ## 4. Bill of materials
 

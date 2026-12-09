@@ -17,6 +17,8 @@ Decisions recorded: use a hybrid hardware metadata model (minimum fields in the 
 
 Editorial direction for consultation: include hardware metapapers relevant to research in any discipline, hardware-focused datasets or protocols that demonstrate a substantial improvement to identifiable open hardware or establish its limits of use, and critical reviews of open hardware; ordinary datasets generated with hardware are not sufficient. Actual research use or convincing validation may demonstrate relevance. Designs not yet physically built may be considered with credible evidence and appropriately limited claims. Propose at least six months of public availability for hardware, dataset and protocol repositories, with relevant activity evidenced by means suited to hardware development, not commit counts alone; critical reviews are exempt from this age requirement. Use the OSHWA definition as a reference without requiring certification. The [scope](./docs/scope.md), [review framework](./docs/review_criteria.md), [editor profiles](./docs/editing.md), [draft manuscript templates](./docs/submitting.md#draft-manuscript-templates) and [conflict policy](./docs/COI.md) require consultation, pilot testing and editorial approval; they do not authorize submissions or technical implementation.
 
+On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 750–3,000 words for hardware, datasets and protocols; 1,500–5,000 for reviews. Editorial and host approval and a working confidential channel remain pending. Isolated upstream tests passed for four Buffy responders and compiled synthetic examples from all four templates to PDF and JATS, but did not validate JOSH integration or publication metadata. See [testing](./docs/testing.rst) for the limits, including upstream JOSS branding and the single-reviewer start check.
+
 ## Stage P0 — Upstream audit
 - [x] Read current JOSS installation and deployment documentation.
 - [x] Inspect repository licence, branches, release tags and dependencies.
@@ -51,7 +53,7 @@ Editorial direction for consultation: include hardware metapapers relevant to re
 - [!] Connect staging Buffy instance — requires a staging deployment and JOSH bot configuration.
 - [~] Test submission form and review issue creation — simulated workflow tested; real GitHub test integration remains pending.
 - [~] Test editor assignment, status updates and notifications — simulated review start, permissions, invalid inputs and manual state changes are tested; real notifications and complete lifecycle remain pending.
-- [!] Test manuscript compilation handoff to Inara — pinned upstream inputs, outputs and dependencies inspected in [UPSTREAM.md](./UPSTREAM.md); no compilation test has been performed. JOSH templates and publishing decisions are required.
+- [~] Test manuscript compilation handoff to Inara — synthetic copies of all four templates compiled locally with upstream Inara 1.4.0, but not through Buffy or a JOSH-specific renderer. Upstream test artifacts are branded JOSS and must not be published as JOSH.
 - [~] Test error handling and webhook retries — signed webhook tests cover duplicate comment deliveries and transaction rollback/retry; full delivery ordering, other event types and real GitHub retries still need verification.
 
 **Acceptance:** not met; the simulated author-to-review-start flow is tested, but real integrations and end-to-end bot processing have not been verified.

@@ -101,7 +101,10 @@ cannot establish the quality, openness, safety or reproducibility of hardware
 or approve a submission. Automated failures require human follow-up. Do not
 put confidential disclosures in public issues. The current simulated pilot
 only covers submission through review start; the editorial bot is unavailable
-in both trial modes. See [testing](testing.rst).
+in both trial modes. Local mocked component tests do not establish a working
+JOSH deployment. The upstream start-review check accepts one reviewer, so
+JOSH must separately verify its two-independent-reviewer requirement before
+acceptance. See [testing](testing.rst).
 
 ## 5. Service levels
 

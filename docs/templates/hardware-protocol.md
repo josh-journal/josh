@@ -1,18 +1,22 @@
 ---
 title: "Replace with a descriptive title"
+abstract: >-
+  [Describe the hardware-focused protocol, intended research application and contribution for a non-specialist.]
+contribution_type: hardware-protocol
+tags:
+  - replace-with-keyword
+  - replace-with-keyword
+  - replace-with-keyword
 authors:
   - name: "Author name"
     affiliation: "1"
+    corresponding: true
 affiliations:
   - name: "Institution or independent researcher, country"
     index: 1
 date: "DD Month YYYY"
 bibliography: paper.bib
 ---
-
-# Summary
-
-[Describe the hardware-focused protocol, intended research application and contribution for a non-specialist.]
 
 # Need and contribution
 

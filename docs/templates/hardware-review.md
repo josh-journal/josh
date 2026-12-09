@@ -1,18 +1,22 @@
 ---
 title: "Replace with a descriptive title"
+abstract: >-
+  [Summarize the research question, open-hardware field, method and substantive findings for a non-specialist.]
+contribution_type: hardware-review
+tags:
+  - replace-with-keyword
+  - replace-with-keyword
+  - replace-with-keyword
 authors:
   - name: "Author name"
     affiliation: "1"
+    corresponding: true
 affiliations:
   - name: "Institution or independent researcher, country"
     index: 1
 date: "DD Month YYYY"
 bibliography: paper.bib
 ---
-
-# Summary
-
-[Summarize the research question, open-hardware field, method and substantive findings for a non-specialist.]
 
 # Need and scope
 

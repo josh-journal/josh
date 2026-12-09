@@ -65,6 +65,46 @@ The Sandbox authorization redirect is covered by an automated test, but a real
 ORCID login, GitHub integration and complete workflow have not been verified
 with actual test credentials.
 
+Bot component and manuscript compiler checks
+--------------------------------------------
+
+On 2026-12-10, four Buffy responder specs from upstream commit
+``99787a1ca9a46d6c3d7bf5f6660340585a656634`` ran in a local container with
+network disabled and a read-only source checkout: **47 examples, zero
+failures**. They exercise editor assignment, reviewer checklists, starting
+review and requesting a compilation workflow with mocked GitHub responses.
+They do not validate JOSH configuration, a real webhook or an end-to-end
+editorial process. The tested upstream start-review responder checks for at
+least one reviewer, not the two independent reviews required by JOSH; an
+editor must ensure the second review is completed and the final JOSH workflow
+must enforce or explicitly verify this before acceptance.
+
+The four draft manuscript templates were tested with synthetic metadata and
+a synthetic BibTeX citation using ``openjournals/inara:1.4.0`` on
+``linux/amd64``, with networking disabled. Each produced a readable PDF and
+parseable JATS XML containing the test title, author, three tags and one
+reference. This is a compatibility check, not an editorial review or JATS
+schema validation. It used the upstream ``joss`` configuration: outputs
+contained JOSS branding and ISSN, ``article-type="other"`` rather than
+the proposed JOSH contribution type, and an empty corresponding-author email
+element. The JOSH-specific renderer, journal metadata, article types,
+consented contact handling and deposit workflow remain to be implemented and
+verified. **Do not publish these upstream test outputs as JOSH articles.**
+
+To repeat a compiler smoke test, first copy a completed synthetic ``paper.md``
+and its ``paper.bib`` into a dedicated scratch directory and run from that
+directory:
+
+.. code-block:: sh
+
+   docker run --rm --platform linux/amd64 --network none \
+     -v "$PWD:/data" openjournals/inara:1.4.0 -l -o pdf,jats /data/paper.md
+
+This writes ``paper.pdf``, logs and ``jats/`` into that directory and may
+overwrite files with those names. Never run it in a directory containing
+valuable files. The image is upstream Open Journals software, not a JOSH
+publication service.
+
 Preparing a restricted web staging service
 -------------------------------------------
 
@@ -106,8 +146,9 @@ Limitations
 Only the submission, pre-review and review-start flow is simulated, not the
 complete editorial bot. Bot APIs, GitHub webhooks, editor onboarding and PDF
 generation are disabled in both trial modes; email delivery is disabled in
-staging and simulated submissions. DOI deposit, Inara, Buffy, notifications,
-and the full review lifecycle are not verified. Do not use this setup as
+staging and simulated submissions. DOI deposit, JOSH-specific Inara and Buffy
+integration, notifications, and the full review lifecycle are not verified.
+The isolated component checks above do not change this. Do not use this setup as
 production or rely on it for confidential or irreplaceable submissions.
 
 The pilot form does not capture contribution type, critical reviews or associated hardware as
