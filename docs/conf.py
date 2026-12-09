@@ -18,16 +18,14 @@
 
 # -- Project information -----------------------------------------------------
 
-project = 'JOSS'
-copyright = '2023, Open Journals'
-author = 'Arfon Smith & Open Journals community'
+project = 'Journal of Open Source Hardware'
+copyright = 'JOSH'
+author = 'JOSH contributors'
 
 # The short X.Y version
 version = ''
 # The full version, including alpha/beta/rc tags
 release = ''
-
-# github_doc_root = 'https://github.com/openjournals/joss/tree/master/docs/'
 
 # -- General configuration ---------------------------------------------------
 
@@ -64,15 +62,13 @@ html_theme = 'sphinx_rtd_theme'
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static']
-html_css_files = [
-  'css/joss.css'
-]
+html_static_path = []
+html_css_files = []
 
 # -- Options for HTMLHelp output ---------------------------------------------
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'JOSSdoc'
+htmlhelp_basename = 'JOSHdoc'
 
 
 # -- Options for LaTeX output ------------------------------------------------
@@ -99,8 +95,8 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'JOSS.tex', 'JOSS Documentation',
-     'Open Journals', 'manual'),
+    (master_doc, 'JOSH.tex', 'JOSH Documentation',
+     'JOSH contributors', 'manual'),
 ]
 
 
@@ -109,7 +105,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'joss', 'JOSS Documentation',
+    (master_doc, 'josh', 'JOSH Documentation',
      [author], 1)
 ]
 
@@ -120,8 +116,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'JOSS', 'JOSS Documentation',
-     author, 'JOSS', 'One line description of project.',
+    (master_doc, 'JOSH', 'JOSH Documentation',
+     author, 'JOSH', 'Documentation for the Journal of Open Source Hardware.',
      'Miscellaneous'),
 ]
 

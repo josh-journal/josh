@@ -1,0 +1,30 @@
+name: Feature or improvement
+description: Propose an improvement to the website, documentation or workflow.
+title: "[Proposal]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not include personal data, conflict-of-interest details,
+        confidential reports, security-sensitive information, or unpublished work.
+        An issue is not a journal submission or a formal expression of interest.
+  - type: textarea
+    id: need
+    attributes:
+      label: What need or problem should this address?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed improvement
+      description: Describe your idea and any alternatives.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue
+      options:
+        - label: I understand that this issue is public and does not contain sensitive information.
+          required: true

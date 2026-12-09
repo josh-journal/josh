@@ -20,16 +20,18 @@ module DispatchHelper
     @context = payload.context
     @paper = Paper.where('review_issue_id = ? OR meta_review_issue_id = ?', @context.issue_id, @context.issue_id).first
     return false unless @paper
-    @paper.activities = initial_activities if @paper.activities.empty?
+    @paper.with_lock do
+      @paper.activities = initial_activities if @paper.activities.empty?
 
-    if payload.edited?
-      process_edit
-    elsif payload.labeled?
-      process_labeling
-    elsif payload.commented?
-      process_comment
-    else
-      @paper.save
+      if payload.edited?
+        process_edit
+      elsif payload.labeled?
+        process_labeling
+      elsif payload.commented?
+        process_comment
+      else
+        @paper.save!
+      end
     end
   end
 
@@ -39,13 +41,13 @@ module DispatchHelper
     @paper.activities['issues']['last_edits'][@context.sender] = updated_at
 
     @paper.last_activity = updated_at
-    @paper.save
+    @paper.save!
 
     sync_reviewers_from_issue
   end
 
-  # editorialbot updates the reviewers-list header in the issue body when a
-  # reviewer is added or removed, but never calls back to JOSS. Every edit
+  # The bot updates the reviewers-list header in the issue body when a
+  # reviewer is added or removed, but never calls back to the journal. Every edit
   # payload carries the full current body, so read the list back from there.
   def sync_reviewers_from_issue
     return unless @context.issue_id == @paper.reviewers_source_issue_id
@@ -61,7 +63,7 @@ module DispatchHelper
     end
 
     @paper.labels = new_labels
-    @paper.save
+    @paper.save!
   end
 
   def process_comment
@@ -72,6 +74,9 @@ module DispatchHelper
       return if @context.issue_id != @paper.review_issue_id
       kind = 'review'
     end
+
+    raise ArgumentError, "Comment URL is missing" if @context.comment_url.blank?
+    return if @paper.issue_comments.exists?(comment_url: @context.comment_url)
 
     @paper.activities['issues']['last_comments'] ||= {}
     @paper.activities['issues']['last_comments'][@context.sender] = @context.comment_created_at
@@ -94,7 +99,7 @@ module DispatchHelper
     @paper.activities['issues']['comments'] = @paper.activities['issues']['comments'].take(5)
 
     @paper.last_activity = @context.comment_created_at
-    @paper.save
+    @paper.save!
 
     record_issue_comment(kind)
   end
@@ -111,7 +116,5 @@ module DispatchHelper
       comment_url: @context.comment_url,
       commented_at: @context.comment_created_at
     )
-  rescue ActiveRecord::ActiveRecordError => e
-    Rails.logger.error("Failed to record issue comment for issue #{@context.issue_id}: #{e.message}")
   end
 end

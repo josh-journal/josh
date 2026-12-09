@@ -44,6 +44,16 @@ describe PapersController, type: :controller do
   end
 
   describe "POST #create" do
+    it "does not accept submissions when intake is closed" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:submissions_open).and_return(false)
+      paper_count = Paper.count
+
+      post :create, params: {paper: {title: "Not accepted"}}
+
+      expect(response).to redirect_to(root_path)
+      expect(Paper.count).to eq(paper_count)
+    end
 
     it "LOGGED IN responds with success" do
       user = create(:user)
@@ -436,7 +446,7 @@ describe PapersController, type: :controller do
 
       expect(response.body.scan("<!DOCTYPE html>").size).to eq(1)
       expect(response.body.scan("Log out").size).to eq(1)
-      expect(response.body).to include("<title>The Journal of Open Source Software: Admin – #{paper.title}</title>")
+      expect(response.body).to include("<title>Journal of Open Source Hardware: Admin – #{paper.title}</title>")
     end
 
     it "offers block list actions for the author's ORCID, the repository and its owner" do

@@ -1,39 +1,65 @@
-# Reviewing for JOSS
+# Reviewer Guidelines
 
-Firstly, thank you so much for agreeing to review for the Journal of Open Source Software (JOSS), we're delighted to have your help. This document is designed to outline our editorial guidelines and help you understand our requirements for accepting a submission into the JOSS. Our review process is based on a tried-and-tested approach of the [rOpenSci collaboration](http://ropensci.org/blog/2016/03/28/software-review).
+**Status:** Draft for pilot
 
-## Guiding principles
+## 1. Reviewer role
 
-We like to think of JOSS as a 'developer friendly' journal. That is, if the submitting authors have followed best practices (have documentation, tests, continuous integration, and a license) then their review should be rapid.
+Assess the scholarly contribution and evidence for the stated claims. For hardware, assess whether the design can be understood, built, tested and reused; an unbuilt design must state that status and provide credible evidence appropriate to its limited claims. Reviewers are not required to manufacture every submission unless specifically agreed.
 
-For those submissions that don't quite meet the bar, please try to give clear feedback on how authors could improve their submission. A key goal of JOSS is to raise the quality of research software generally and you (the experienced reviewer) are well placed to give this feedback.
+Assess technical reasoning, methods and evidence rather than merely checking
+that sections exist. For a hardware-focused dataset or protocol, assess the
+claimed hardware improvement or limits of use against the identified hardware
+version and the supplied methods and data. See the [review framework](review_criteria.md).
+For a critical review, assess its question, selection methods, source evidence,
+synthesis and limitations rather than applying a hardware-build checklist to
+the article itself.
 
-We ask reviewers to complete their reviews in 4-6 weeks, and we generally ask the same commitment from authors: they should respond to your feedback within 2 weeks and complete requested changes within 4-6 weeks, unless otherwise negotiated with the editor (for example, if the changes requested are particularly substantial). If an author becomes unresponsive, the editor will follow up to keep the review moving forward.
+## 2. Before accepting
 
-A JOSS review involves checking submissions against a checklist covering software quality, development practices, and required paper content. This should be objective, not subjective; it should be based on the materials in the submission as perceived without distortion by personal feelings, prejudices, or interpretations.
+- Confirm relevant expertise.
+- Disclose conflicts of interest.
+- Describe the expertise you can cover and any gaps or constraints.
+- State any limits to your ability to inspect or test the artifact.
+- Agree to the expected timeframe.
+- Do not download or execute untrusted firmware/software on production systems.
 
-We encourage reviewers to file issues against the submitted repository's issue tracker. **When you have completed your review, please leave a comment in the review issue saying so.**
+## 3. Review report structure
 
-You can include in your review links to any new issues that you the reviewer believe to be impeding the acceptance of the repository. (Similarly, if the submitted repository is a GitHub repository, mentioning the review issue URL in the submitted repository's issue tracker will create a mention in the review issue's history.)
+1. Brief summary of contribution.
+2. Significance and fit to scope.
+3. Design completeness.
+4. Documentation and buildability.
+5. BOM and sourcing.
+6. Firmware/software quality and availability.
+7. Functionality and test evidence.
+8. Reproducibility and reuse.
+9. Safety, limitations and responsible claims.
+10. Specific required revisions.
+11. Recommendation and confidence.
 
-## Time Expectations
+## 4. Evidence language
 
-We aim for the first pass of reviews to be completed within about 2-4 weeks. Please let the editor know if you require more time. It is best to be up front and clear about your availability. The more the editor knows, the more they can help work with you and the authors to get the papers through the process.
+Use precise statements:
+- “I inspected the PCB source and manufacturing outputs.”
+- “I ran the supplied test script.”
+- “I assembled the device using the documented BOM.”
+- “I did not independently reproduce the hardware.”
 
-You can also use EditorialBot (our bot) to set automatic reminders if you know you'll be away for a known period of time.
+Do not imply physical validation if none occurred.
+Also record whether the hardware is not yet built and whether it has been built
+by the authors and/or independently, based on the available evidence. This artifact history is
+separate from what the reviewer personally inspected, executed or reproduced.
 
-## JOSS Conflict of Interest Policy
+## 5. Constructive review
 
-The definition of a conflict of Interest in peer review is a circumstance that makes you "unable to make an impartial scientific judgment or evaluation." ([PNAS Conflict of Interest Policy](http://www.pnas.org/site/authors/coi.xhtml)). JOSS is concerned with avoiding any actual conflicts of interest, and being sufficiently transparent that we avoid the appearance of conflicts of interest as well.
+Prioritize actionable issues. Separate mandatory corrections from suggestions. Avoid requesting expensive tests unless they are necessary to substantiate a central claim. Explain when an issue is outside your expertise.
 
-As a reviewer (or editor), COIs are your present or previous association with any authors of a submission: recent (past four years) collaborators in funded research or work that is published; and lifetime for the family members, business partners, and thesis student/advisor or mentor. In addition, your recent (past year) association with the same organization of a submitter is a COI, for example, being employed at the same institution.
+## 6. Confidentiality and conduct
 
-If you have a conflict of interest with a submission, you should disclose the specific reason to the submissions' editor (or to an EiC if you are an editor, or to the other EiCs if you are an EiC). This may lead to you not being able to review or edit the submission, but some conflicts may be recorded and then waived, and if you think you are able to make an impartial assessment of the work, you should request that the conflict be waived. For example, if you and a submitter were two of 2000 authors of a high energy physics paper but did not actually collaborate. Or if you and a submitter worked together 6 years ago, but due to delays in the publishing industry, a paper from that collaboration with both of you as authors was published 2 years ago. Or if you and a submitter are both employed by the same very large organization but in different units without any knowledge of each other.
+Follow the journal's public-review policy. Do not use unpublished material for personal advantage. Do not share private communications or personal data. Maintain respectful, professional language.
+The [conflict policy](COI.md) remains a draft; a private disclosure
+route and approval are required before peer review begins.
 
-Declaring actual, perceived, and potential conflicts of interest is required under professional ethics. If in doubt: ask the editors.
+## 7. Recommendation
 
-## Volunteering to review
-
-Because JOSS reviews happen in the open, you may come across a pre-review or review thread for a submission you'd be excited to review. We're grateful for this enthusiasm, but please don't offer to review directly in a submission's thread. Reviewer selection is an editorial responsibility: the handling editor needs to independently assess every reviewer's expertise and screen for conflicts of interest, and self-selected reviewers make this difficult. Unsolicited offers can also create the appearance of a conflict of interest (for example, a reviewer recruited privately by the authors), even when none exists — something our [conflict of interest policy](#joss-conflict-of-interest-policy) is explicitly designed to avoid.
-
-Instead, if you'd like to review for JOSS, please sign up via our [reviewer application](https://reviewers.joss.theoj.org), where editors search for reviewers for new submissions. Editors select reviewers themselves, and unsolicited offers made in review threads will generally not be accepted.
+Recommend accept, minor revision, major revision or reject, with reasons. The editor makes the final decision.

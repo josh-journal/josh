@@ -16,9 +16,9 @@ authorCheck = function() {
 // Set the height of the paper container when loaded and everytime window is resized
 setPaperSize = function() {
   var height, paper, paper_container, width;
-  if ($("#joss-paper").length > 0) {
-    paper_container = $('#joss-paper-pdf-container');
-    paper = $('#joss-paper');
+  if ($("#josh-paper").length > 0) {
+    paper_container = $('#josh-paper-pdf-container');
+    paper = $('#josh-paper');
     width = paper_container.width();
     height = width * 1.41421;
     paper.css('height', height);
@@ -32,7 +32,7 @@ $(window).resize(function() {
 });
 
 $(function() {
-  $("#joss-paper").on('load', setPaperSize());
+  $("#josh-paper").on('load', setPaperSize());
   $("form#new_paper").submit(function() {
     e.preventDefault();
   });

@@ -2,6 +2,12 @@ class SessionsController < ApplicationController
   def create
     user = User.from_omniauth(request.env["omniauth.auth"])
 
+    if JoshTrial.integrated? && user.uid == ENV.fetch("JOSH_TRIAL_EDITOR_ORCID") && !user.editor
+      user.create_editor!(kind: "board", first_name: "Test", last_name: "Editor",
+                          email: user.email.presence || "editor@example.invalid",
+                          login: ENV.fetch("JOSH_TRIAL_EDITOR_LOGIN"))
+    end
+
     # Get the user's name from ORCID API
     # OrcidWorker.perform_async(user.uid)
 

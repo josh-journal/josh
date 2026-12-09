@@ -6,13 +6,13 @@ default: &default
 
 development:
   <<: *default
-  database: joss_development
+  database: josh_development
 
 test:
   <<: *default
-  database: joss_test
+  database: josh_test
 
 production:
   adapter: postgresql
   encoding: unicode
-  url: <%= ENV['DATABASE_URL'] %>
+  url: <%= JoshTrial.enabled? ? ENV['JOSH_TRIAL_DATABASE_URL'] : ENV['DATABASE_URL'] %>

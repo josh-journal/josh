@@ -53,7 +53,7 @@ describe 'papers/show.html.erb' do
 
       expect(rendered).to have_css("h1", text: "Fitting H3+ spectra")
       expect(rendered).to include("<h1>Fitting H<sub>3</sub><sup>+</sup> spectra</h1>")
-      expect(rendered).to have_title("The Journal of Open Source Software: Fitting H₃⁺ spectra")
+      expect(rendered).to have_title("Journal of Open Source Hardware: Fitting H₃⁺ spectra")
       expect(rendered).to have_css("meta[property='og:title'][content='Fitting H₃⁺ spectra']", visible: false)
       expect(rendered).to have_css("meta[name='citation_title'][content='Fitting H₃⁺ spectra']", visible: false)
       expect(rendered).to have_css("p#citationstring", text: "Melin, H., (2025). Fitting H₃⁺ spectra & more. JOSS.")
@@ -70,7 +70,7 @@ describe 'papers/show.html.erb' do
       render template: "papers/show", formats: :html
 
       # Paper metadata
-      expect(rendered).to have_title("The Journal of Open Source Software: #{paper.scholar_title}")
+      expect(rendered).to have_title("Journal of Open Source Hardware: #{paper.scholar_title}")
 
       expect(rendered).to have_css("meta[name='citation_title']", visible: false)
       expect(rendered).to have_css("meta[content='#{paper.scholar_title}']", visible: false)

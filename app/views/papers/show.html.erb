@@ -1,67 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-47852178-4"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'UA-47852178-4');
-  </script>
-
   <title><%= Rails.application.settings['name'] %>: <%= title_text(@paper.title) %></title>
   <%= stylesheet_link_tag    'application', media: 'all' %>
   <%= javascript_importmap_tags %>
   <%= javascript_import_module_tag 'custom/clipboards' %>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <%= csrf_meta_tags %>
-  <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
-  <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
-  <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
-  <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
-  <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
-  <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
-  <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
-  <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
-  <link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="home" type="application/atom+xml" title="Papers" href="/papers.atom">
-  <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-  <meta name="theme-color" content="#ffffff">
-
-  <!-- clipboard.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
 
-  <!-- Altmetric -->
-  <script type='text/javascript' src='https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js'></script>
-
-  <!-- Dimensions -->
-  <script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
-
-  <!-- facebook open graph tags -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="<%= @paper.seo_url %>" />
   <meta property="og:site_name" content="<%= Rails.application.settings['name'] %>" />
   <meta property="og:title" content="<%= title_text(@paper.title) %>" />
   <meta property="og:description" content="<%= title_text(@paper.citation_string) %>" />
-  <meta property="og:image" content="<%= Rails.application.settings['logo_url'] %>" />
-
-  <!-- twitter card tags additive with the og: tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" value="<%= title_text(@paper.title) %>" />
-  <meta name="twitter:site" content="<%= Rails.application.settings['twitter'] %>">
-  <meta name="twitter:description" value="<%= title_text(@paper.citation_string) %>" />
-  <meta name="twitter:image" content="<%= Rails.application.settings['logo_url'] %>" />
-  <meta name="twitter:url" value="<%= @paper.seo_url %>" />
-  <meta name="twitter:label1" value="ISSN" />
-  <meta name="twitter:data1" value="<%= Rails.application.settings['issn'] %>" />
 
   <!-- Google Scholar Tags -->
 
@@ -80,6 +32,7 @@
   <% end %>
 </head>
 <body>
+  <%= render "shared/trial_banner" %>
   <header class="container-fluid">
     <%= render partial: "content/layout/navbar" %>
   </header>
@@ -95,6 +48,7 @@
     <%= render partial: "papers/show_unpublished" %>
   <% end %>
 
+  <%= render "papers/trial_start_review" if JoshTrial.enabled? %>
   <div class="container-fluid">
     <%= render partial: "content/layout/footer" %>
   </div>

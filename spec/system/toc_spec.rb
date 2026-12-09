@@ -46,7 +46,7 @@ feature "Table of Contents" do
   scenario "index" do
     visit toc_index_path
 
-    expect(page.title).to eq("Table of Contents - The Journal of Open Source Software")
+    expect(page.title).to eq("Table of Contents - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("Table of Contents")
@@ -67,7 +67,7 @@ feature "Table of Contents" do
   scenario "by year" do
     visit toc_year_path(year: @years.first)
 
-    expect(page.title).to eq("#{@years.first} - The Journal of Open Source Software")
+    expect(page.title).to eq("#{@years.first} - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("Year #{@years.first}")
@@ -90,7 +90,7 @@ feature "Table of Contents" do
   scenario "by volume" do
     visit toc_volume_path(volume: 1)
 
-    expect(page.title).to eq("Volume 1 - The Journal of Open Source Software")
+    expect(page.title).to eq("Volume 1 - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("Year #{@years.first}")
@@ -103,7 +103,7 @@ feature "Table of Contents" do
 
     visit toc_volume_path(volume: @volumes.last)
 
-    expect(page.title).to eq("Volume #{@volumes.last} - The Journal of Open Source Software")
+    expect(page.title).to eq("Volume #{@volumes.last} - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("Year #{@years.last}")
@@ -118,7 +118,7 @@ feature "Table of Contents" do
   scenario "by issue" do
     visit toc_issue_path(issue: 1)
 
-    expect(page.title).to eq("Issue 1 - The Journal of Open Source Software")
+    expect(page.title).to eq("Issue 1 - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("#{Date::MONTHNAMES[@launch_month]} #{@years.first} Volume 1")
@@ -131,7 +131,7 @@ feature "Table of Contents" do
 
     visit toc_issue_path(issue: @issues.last)
 
-    expect(page.title).to eq("Issue #{@issues.last} - The Journal of Open Source Software")
+    expect(page.title).to eq("Issue #{@issues.last} - Journal of Open Source Hardware")
 
     within("#toc-header") do
       expect(page).to have_content("#{Date::MONTHNAMES[@now.month]} #{@years.last} Volume #{@volumes.last}")

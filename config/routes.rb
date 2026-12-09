@@ -70,12 +70,16 @@ Rails.application.routes.draw do
   get '/papers/year/:year', to: "papers#filter", as: 'papers_by_year'
   get '/papers/:id/status.svg', to: "papers#status", format: "svg", as: 'status_badge'
 
-  doi_prefix_name = Rails.application.settings[:abbreviation].downcase || "joss"
+  doi_prefix = Rails.application.settings[:doi_prefix]
+  if doi_prefix.present?
+    doi_path_prefix = "#{doi_prefix}/#{Rails.application.settings[:abbreviation].downcase}"
+    doi_pattern = /#{Regexp.escape(doi_path_prefix)}\.\d{5}R?/
 
-  get '/papers/:doi/status.svg', to: "papers#status", format: "svg", constraints: { doi: /10.21105\/#{doi_prefix_name}\.\d{5}R?/}
-  get '/papers/:doi/admin', to: "papers#admin", constraints: { doi: /10.21105\/#{doi_prefix_name}\.\d{5}R?/}
-  get '/papers/:doi', to: "papers#show", constraints: { doi: /10.21105\/#{doi_prefix_name}\.\d{5}R?/}
-  get '/papers/:doi.:format', to: "papers#show", constraints: { doi: /10.21105\/#{doi_prefix_name}\.\d{5}R?/}
+    get '/papers/:doi/status.svg', to: "papers#status", format: "svg", constraints: { doi: doi_pattern }
+    get '/papers/:doi/admin', to: "papers#admin", constraints: { doi: doi_pattern }
+    get '/papers/:doi', to: "papers#show", constraints: { doi: doi_pattern }
+    get '/papers/:doi.:format', to: "papers#show", constraints: { doi: doi_pattern }
+  end
 
   get '/editor_profile', to: 'editors#profile', as: 'editor_profile'
   patch '/update_editor_profile', to: 'editors#update_profile', as: 'update_editor_profile'
@@ -95,8 +99,11 @@ Rails.application.routes.draw do
 
   get '/auth/:provider/callback', to: 'sessions#create'
   get "/signout" => "sessions#destroy", as: :signout
+  post "/trial/login", to: "trial_sessions#create", as: :trial_login
+  get "/trial/hardware-checklist", to: "home#trial_hardware_checklist", as: :trial_hardware_checklist
+  get "/trial/issues/:id", to: "trial_issues#show", as: :trial_issue
 
-  get '/blog' => redirect("http://blog.joss.theoj.org"), as: :blog
+  get '/blog' => redirect("https://github.com/josh-journal"), as: :blog
 
   get '/badges/edited_by/:editor', to: "badges#edited_by", format: "svg", as: "badges_by_editor"
   get '/badges/reviewed_by/:reviewer', to: "badges#reviewed_by", format: "svg", as: "badges_by_reviewer"

@@ -1,6 +1,8 @@
 namespace :editorials do
   desc "Send weekly emails to editors"
   task send_weekly_emails: :environment do
+    raise "Editorial email tasks are disabled in trial mode" if JoshTrial.enabled?
+
     # We run this task daily on Heroku but only want the email
     # sent once per week (on a Monday)
     if Time.now.monday?
@@ -24,6 +26,8 @@ namespace :editorials do
 
   desc "Send twice-weekly emails with possible submission rejections"
   task send_query_scope_email: :environment do
+    raise "Editorial email tasks are disabled in trial mode" if JoshTrial.enabled?
+
     # We run this task daily on Heroku but only want the email
     # sent once per week (on a Monday)
     if Time.now.wednesday?

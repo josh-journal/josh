@@ -203,9 +203,16 @@
       Paper actions
     </div>
     <div class="card-body">
+      <% if JoshTrial.enabled? %>
+        <p><%= link_to "Draft hardware review checklist for the pilot", trial_hardware_checklist_path %></p>
+      <% end %>
       <p class="card-text">
         Current state: <strong><%= state_label(paper.state) %></strong>.
-        Rejecting or withdrawing a paper is done with editorialbot on GitHub, not from here.
+        <% if JoshTrial.enabled? %>
+          The editorial bot is unavailable in this test environment.
+        <% else %>
+          Rejecting or withdrawing a paper is done with editorialbot on GitHub, not from here.
+        <% end %>
       </p>
 
       <% if paper.submitted? %>

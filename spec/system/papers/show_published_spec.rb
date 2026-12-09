@@ -24,10 +24,10 @@ feature "Published paper's show page" do
     expect(page).to_not have_content("This paper has been retracted")
     expect(page).to_not have_content("This paper is a retraction notice")
 
-    expect(page).to have_link("Software repository")
+    expect(page).to have_link("Project repository")
     expect(page).to have_link("Paper review")
     expect(page).to have_link("Download paper", href: @accepted_paper.seo_pdf_url)
-    expect(page).to have_link("Software archive")
+    expect(page).to have_link("Project archive")
 
     expect(page).to_not have_link("Retraction notice")
     expect(page).to_not have_link("Retracted Paper")
@@ -41,10 +41,10 @@ feature "Published paper's show page" do
     expect(page).to have_content("This paper has been retracted")
     expect(page).to_not have_content("This paper is a retraction notice")
 
-    expect(page).to have_link("Software repository")
+    expect(page).to have_link("Project repository")
     expect(page).to have_link("Paper review")
     expect(page).to have_link("Download paper")
-    expect(page).to have_link("Software archive")
+    expect(page).to have_link("Project archive")
 
     expect(page).to have_link("Retraction notice")
     expect(page).to have_link("read details here")
@@ -60,10 +60,10 @@ feature "Published paper's show page" do
     expect(page).to have_content("This paper is a retraction notice for: Bad paper")
     expect(page).to_not have_content("This paper has been retracted")
 
-    expect(page).to_not have_link("Software repository")
+    expect(page).to_not have_link("Project repository")
     expect(page).to_not have_link("Paper review")
     expect(page).to_not have_link("Download paper")
-    expect(page).to_not have_link("Software archive")
+    expect(page).to_not have_link("Project archive")
 
     expect(page).to_not have_link("Retraction notice")
     expect(page).to_not have_link("read details here")

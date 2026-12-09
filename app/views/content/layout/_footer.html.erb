@@ -1,20 +1,12 @@
 <div class="row footer">
-  <div class="col-sm-6">
-    <%= link_to image_tag("osi.png", height: "65px"), "https://opensource.org" %>
-    <p><%= Rails.application.settings['name'] %> is an <a href="https://opensource.org/affiliates/list">affiliate</a> of the <a href="https://opensource.org">Open Source Initiative</a>.</p>
-  </div>
-
-  <div class="col-sm-6">
-    <%= link_to image_tag("numfocus.png", height: "60px"), "https://numfocus.org" %>
-    <p><%= Rails.application.settings['name'] %> is part of <%= link_to "Open Journals", "http://www.theoj.org/" %>, which is a <%= link_to "NumFOCUS-sponsored project", "https://www.numfocus.org/open-source-projects/" %>.</p>
+  <div class="col-sm-12">
+    <p>JOSH is an independent initiative and is not affiliated with Open Journals.</p>
+    <p><%= link_to "Draft documentation", documentation_url, target: "_blank", rel: "noopener" %> · <%= link_to "Questions and feedback", "https://github.com/#{Rails.application.settings['github']}/issues", target: "_blank", rel: "noopener" %> · <%= link_to "JOSH application repository", "https://github.com/#{Rails.application.settings['github']}", target: "_blank", rel: "noopener" %></p>
   </div>
 </div>
 
-<div class="row cc">
-  <%= image_tag "cc-logo.svg", height: "48px" %>
+<div class="row license-info">
   <p>
-    <%= link_to "Table of Contents", toc_index_path %>
-    <br>Public user content licensed <%= link_to "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/" %> unless otherwise specified.
-    <br>ISSN <%= Rails.application.settings['issn'] %>
+    Application code license: <%= link_to "MIT", "https://github.com/#{Rails.application.settings['github']}/blob/main/LICENSE", target: "_blank", rel: "noopener" %>
   </p>
 </div>

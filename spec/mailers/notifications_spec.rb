@@ -12,19 +12,18 @@ describe Notifications, type: :mailer do
     expect(mail.recipients).to match_array expected_recipients
   end
 
-  it "should tell the submitting author to chill out" do
+  it "should tell users that submissions are closed" do
     paper = create(:paper, title: "Nice paper!")
     mail = Notifications.author_submission_email(paper)
 
-    expect(mail.text_part.body).to match /is currently awaiting triage by our managing editor/
+    expect(mail.text_part.body).to match /Submissions are not currently open/
+    expect(mail.text_part.body).to match /no editorial review workflow is configured/
   end
 
-  it "should warn authors not to reply to the email" do
+  it "should point users to the JOSH repository" do
     paper = create(:paper, title: "Nice paper!")
     mail = Notifications.author_submission_email(paper)
 
-    expect(mail.text_part.body).to match /Please do not reply to this email/
-    expect(mail.text_part.body).to match /admin@theoj\.org.*is unmonitored/
-    expect(mail.text_part.body).to match /GitHub issue will be opened/
+    expect(mail.text_part.body).to match %r{https://github\.com/josh-journal/josh}
   end
 end

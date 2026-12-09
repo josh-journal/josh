@@ -66,7 +66,7 @@ class OnboardingsController < ApplicationController
     editor = Editor.find(params[:editor_id])
     if editor && Repository.invite_to_editors_team(editor.login)
       editor.onboarding_invitation.invited_to_team!
-      flash[:notice] = "@#{editor.login} invited to GitHub Open Journals' editors team"
+      flash[:notice] = "@#{editor.login} invited to the JOSH editors' team"
     else
       flash[:error] = "Failure sending GitHub invitation"
     end

@@ -7,7 +7,33 @@ describe HomeController, type: :controller do
     it "should render home page" do
       get :index, format: :html
       expect(response).to be_successful
-      expect(response.body).to match /The Journal of Open Source Software/
+      expect(response.body).to match /Journal of Open Source Hardware/
+      expect(response.body).to have_css('a.navbar-brand[href="/"] img.josh-brand-logo[alt=""]')
+    end
+
+    it "does not link to papers or submissions while the journal is closed" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:submissions_open).and_return(false)
+
+      get :index, format: :html
+
+      expect(response.body).to_not include('href="/papers/new"')
+      expect(response.body).to_not include('href="/papers/published"')
+      expect(response.body).to include("Submissions are not open")
+      expect(response.body).to include("JOSH is under development", "Editorial guidance is draft", "workflow is undergoing pilot testing")
+      expect(response.body).to have_link("Draft documentation", href: "https://github.com/#{Rails.application.settings['github']}/tree/main/docs")
+      expect(response.body).to have_link("Questions and feedback", href: "https://github.com/#{Rails.application.settings['github']}/issues")
+    end
+
+    it "does not show the closed-journal banner when submissions are open" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:submissions_open).and_return(true)
+
+      get :index, format: :html
+
+      expect(response.body).not_to include("JOSH is under development. Editorial guidance is draft")
+      expect(response.body).not_to include("Submissions are not open")
+      expect(response.body).to have_link("Submit for review", href: new_paper_path)
     end
   end
 
@@ -35,7 +61,7 @@ describe HomeController, type: :controller do
     it "should render about page" do
       get :about, format: :html
       expect(response).to be_successful
-      expect(response.body).to match /Don't we have enough journals already?/
+      expect(response.body).to match /JOSH is not affiliated with Open Journals/
     end
   end
 

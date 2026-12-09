@@ -15,6 +15,12 @@ RSpec.describe Repository do
     it "returns the configured repository nwo" do
       expect(Repository.nwo).to eq("a_user/a_repository")
     end
+
+    it "raises clearly when the review repository is not configured" do
+      allow(Repository).to receive(:config).and_return({})
+
+      expect { Repository.nwo }.to raise_error(RuntimeError, "JOSH review repository is not configured")
+    end
   end
 
   describe ".papers" do

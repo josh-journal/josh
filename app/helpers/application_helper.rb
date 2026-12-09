@@ -2,6 +2,10 @@ module ApplicationHelper
   include SettingsHelper
   include Pagy::Frontend
 
+  def documentation_url
+    "https://github.com/#{Rails.application.settings['github']}/tree/main/docs"
+  end
+
   # Paper title with any supported LaTeX (e.g. "H$_3^+$") rendered as HTML
   def title_html(title)
     TitleFormatter.html(title)

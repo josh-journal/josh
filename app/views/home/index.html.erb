@@ -1,40 +1,23 @@
 <div class="container">
   <div class="hero">
     <div class="hero-content col-lg-7">
-      <h1>The <%= Rails.application.settings['name'] %> is <%= setting(:tagline).html_safe %></h1>
-      <p class="lead">Committed to publishing quality research software with zero article processing charges or
-        subscription fees.</p>
+      <h1>Journal of Open Source Hardware (JOSH)</h1>
+      <p class="lead">An independent initiative for research in open-source hardware, across disciplines. The journal and review workflow are being prepared.</p>
+      <% if JoshTrial.enabled? %>
+        <p>Test submissions are enabled in this environment. Official submissions remain closed.</p>
+      <% elsif !Rails.application.settings[:submissions_open] %>
+        <p>Submissions are not open.</p>
+      <% else %>
+        <p>Submissions are open.</p>
+      <% end %>
       <div class="hero-ctas">
-        <%= link_to "Submit a paper to #{Rails.application.settings['abbreviation']}".html_safe, new_paper_path, class: "btn" %>
-        <%= link_to "🎉 Volunteer to review".html_safe, setting(:reviewers_signup_url), class: "btn" %>
+        <%= link_to "About JOSH", about_path, class: "btn" %>
+        <% if Rails.application.settings[:submissions_open] %>
+          <%= link_to "Submit for review", new_paper_path, class: "btn" %>
+        <% end %>
+        <%= link_to "Draft documentation", documentation_url, class: "btn", target: "_blank", rel: "noopener" %>
+        <%= link_to "Questions and feedback", "https://github.com/#{Rails.application.settings['github']}/issues", class: "btn", target: "_blank", rel: "noopener" %>
       </div>
     </div>
-
-    <div class="hero-nav col-lg-4 offset-lg-1 align-self-end">
-      <%= link_to papers_path do %>
-      <%= image_tag 'icon_papers.svg' %>
-      Explore Papers
-      <% end %>
-      <%= link_to "https://joss.readthedocs.io/en/latest/" do %>
-      <%= image_tag 'icon_docs.svg' %>
-      Documentation
-      <% end %>
-      <%= link_to about_path do %>
-      <%= image_tag 'icon_info.svg' %>
-      Learn More
-      <% end %>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-  <h4>Recently Published Papers <span class="badge-count"><%= Paper.visible.count %></span></h4>
-
-  <div class="paper-list" id="all-papers">
-    <%= render partial: "papers/list", locals: { papers: @papers } %>
-  </div>
-
-  <div class="my-5 text-center">
-    <%= link_to "View all papers".html_safe, published_papers_path, class: "btn", data: { text: "View all papers"} %>
   </div>
 </div>

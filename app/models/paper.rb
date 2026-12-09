@@ -1,7 +1,7 @@
 require 'open3'
 
 class Paper < ApplicationRecord
-  searchkick index_name: "joss-production"
+  searchkick index_name: JoshTrial.enabled? ? "josh-trial" : "josh-production"
 
   include SettingsHelper
   serialize :activities, type: Hash, coder: YAML
@@ -160,18 +160,18 @@ class Paper < ApplicationRecord
   validates :submission_kind, inclusion: { in: SUBMISSION_KINDS, message: "You must select a submission type" }, allow_nil: false
   validates_format_of :repository_url, with: /\Ahttps?:\/\/\S+\z/i, on: :create, message: "Repository URL must be a single http(s) URL with no whitespace"
   validate :check_blocklist, on: :create, unless: :is_a_retraction_notice?
-  validate :check_repository_address, on: :create, unless: Proc.new {|paper| Rails.env.development? || paper.is_a_retraction_notice?}
+  validate :check_repository_address, on: :create, unless: Proc.new {|paper| (Rails.env.development? && !JoshTrial.integrated?) || JoshTrial.simulated? || paper.is_a_retraction_notice?}
 
   # Deliberately vague: we don't want to tell a spammer which of their details
   # tripped the block.
   BLOCKED_SUBMISSION_MESSAGE = "We're unable to accept this submission. If you believe this is an error, please contact the editorial team."
 
   def notify_editors
-    Notifications.submission_email(self).deliver_now unless self.is_a_retraction_notice?
+    Notifications.submission_email(self).deliver_now unless self.is_a_retraction_notice? || JoshTrial.enabled?
   end
 
   def notify_author
-    Notifications.author_submission_email(self).deliver_now unless self.is_a_retraction_notice?
+    Notifications.author_submission_email(self).deliver_now unless self.is_a_retraction_notice? || JoshTrial.enabled?
   end
 
   # Only index papers that are visible
@@ -244,7 +244,7 @@ class Paper < ApplicationRecord
   end
 
   # Directly set the paper's state, bypassing the AASM events. This is a repair
-  # tool for AEiCs when the JOSS record has drifted from GitHub (the normal
+  # tool for AEiCs when a paper record has drifted from GitHub (the normal
   # reject/withdraw path is editorialbot). Returns false with an error on the
   # record if the target state isn't allowed or doesn't make sense for this
   # paper.
@@ -402,13 +402,12 @@ class Paper < ApplicationRecord
   end
 
   # This URL returns the 'DOI optimized' representation of a URL for a paper
-  # e.g. https://joss.theoj.org/papers/10.21105/joss.01632 rather than something
-  # with the SHA e.g. https://joss.theoj.org/papers/5e290cb57b61f83de4460fd0eca22726
+  # Published URLs use a DOI path rather than a SHA path.
   # This URL format only works for accepted papers so falls back to the SHA
   # version if no DOI is set.
   def seo_url
-    if accepted?
-      "#{Rails.application.settings["url"]}/papers/10.21105/#{journal_id}"
+    if accepted? && setting(:doi_prefix).present?
+      "#{Rails.application.settings["url"]}/papers/#{setting(:doi_prefix)}/#{journal_id}"
     else
       "#{Rails.application.settings["url"]}/papers/#{to_param}"
     end
@@ -477,7 +476,7 @@ class Paper < ApplicationRecord
 
   # Bring the reviewers column in line with the reviewers-list header of the
   # given issue body. editorialbot edits the issue body whenever a reviewer is
-  # added or removed but does not notify JOSS, so we read it back from the
+  # added or removed but does not notify the journal, so we read it back from the
   # issue instead. Returns true if the column changed.
   def sync_reviewers_from_issue_body(body)
     parsed = IssueHeader.reviewers(body)
@@ -566,10 +565,12 @@ class Paper < ApplicationRecord
   end
 
   def meta_review_url
+    return "/trial/issues/#{meta_review_issue_id}" if JoshTrial.simulated?
     "https://github.com/#{Rails.application.settings["reviews"]}/issues/#{self.meta_review_issue_id}"
   end
 
   def review_url
+    return "/trial/issues/#{review_issue_id}" if JoshTrial.simulated?
     "https://github.com/#{Rails.application.settings["reviews"]}/issues/#{self.review_issue_id}"
   end
 
@@ -581,7 +582,7 @@ class Paper < ApplicationRecord
     state.humanize.downcase
   end
 
-  # Returns DOI with URL e.g. "https://doi.org/10.21105/joss.00001"
+  # Returns the DOI URL associated with this paper.
   def cross_ref_doi_url
     "https://doi.org/#{doi}"
   end
@@ -610,7 +611,11 @@ class Paper < ApplicationRecord
   end
 
   def status_badge_url
-    "#{Rails.application.settings["url"]}/papers/10.21105/#{journal_id}/status.svg"
+    if setting(:doi_prefix).present?
+      "#{Rails.application.settings["url"]}/papers/#{setting(:doi_prefix)}/#{journal_id}/status.svg"
+    else
+      "#{Rails.application.settings["url"]}/papers/#{to_param}/status.svg"
+    end
   end
 
   def markdown_code
@@ -628,6 +633,10 @@ private
 
   def check_repository_address
     return false if errors[:repository_url].any? || @blocked_submission
+    if JoshTrial.integrated? && !repository_url.match?(%r{\Ahttps://github\.com/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+/?\z}i)
+      errors.add(:repository_url, "must be an HTTPS GitHub repository in integrated test mode")
+      return false
+    end
     stdout_str, stderr_str, status = Open3.capture3("git", "ls-remote", "--", repository_url)
 
     if !status.success?

@@ -1,44 +1,100 @@
-# JOSS Policies
+# Editorial Policies
 
-## Animal research policy
+**Status:** Draft for legal and editorial review before launch
 
-In the exceptional case a JOSS submission contains original data on animal research, the corresponding author must confirm that the data was collected in accordance with the latest guidelines and applicable regulations. The manuscript must include complete reporting of the data, including the ways that the study was approved and relevant details of the sample. Authors are required to report either the [ARRIVE](https://arriveguidelines.org/) or [PREPARE](https://doi.org/10.1177/0023677217724823) guidelines for animal research in the submission. 
+This document is a policy framework, not legal advice. The final text must be reviewed by the chosen host/publisher and aligned with applicable law and publishing infrastructure.
 
-We recommend that authors replace, reduce, and refine animal research as promoted by the [N3RS](https://www.nc3rs.org.uk/).
+## 1. Peer review
 
-## Data sharing policy
+Proposed default: open, documented peer review using public GitHub review records. Any exceptions (e.g. confidential safety or misconduct reports) must be narrowly defined and disclosed. The journal must decide whether reviewer identities are public by default and how anonymous review requests are handled.
 
-If any original data analysis results are provided within the submitted work, such results have to be entirely reproducible by reviewers, including accessing the data.
+## 2. Conflicts of interest
 
-Submissions are, by definition, contained within one or multiple repositories, which we require authors to archive before we accept the submission. Any data contained within the software is made available accordingly.
+See the [draft conflict-of-interest policy](COI.md) for disclosure, independent assessment, recusal, limited exceptions, privacy and escalation. It is not adopted; approval and a confidential route are prerequisites to peer review.
 
+## 3. Authorship and contributorship
 
-## Human participants research policy
+Authors must meet a clear contribution standard and approve the submitted version. Encourage a recognized contributor taxonomy such as CRediT where suitable. Fabricated, honorary or ghost authorship is not acceptable.
 
-In the exceptional case a JOSS submission contains original data on human participants, the study must have been performed in accordance with the [Declaration of Helsinki](https://www.wma.net/policies-post/wma-declaration-of-helsinki-ethical-principles-for-medical-research-involving-human-subjects/). The manuscript must contain all relevant information regarding ethics approval, including but not limited to the responsible ethics committee and reference number. This also applies to ethics exemptions. Informed consent must be collected from all human research participants, and authors are required to state whether this occurred in the manuscript.
+## 4. Research integrity
 
-## AI usage policy
+JOSH should investigate credible concerns about plagiarism, fabricated data, manipulated results, undisclosed proprietary restrictions, duplicate publication and misleading performance claims. Establish a documented process before accepting submissions.
 
-The Journal of Open Source Software permits the use of generative AI in submissions with mandatory disclosure and human oversight requirements.
+## 5. AI-assisted work
 
-### Author AI usage
+Require transparent disclosure of material use of generative AI in design, code, documentation, test analysis and manuscript preparation. AI systems cannot be authors or take responsibility. Authors remain accountable for correctness, licences, citations and validation.
 
-The use of generative AI is permitted for most aspects of a JOSS submission (e.g., software creation and review, generating documentation, assisting with paper authoring).
+## 6. Corrections and retractions
 
-**Required disclosure:** All submissions must include an AI usage disclosure section in the paper that clearly states whether generative AI tools were used. This disclosure must include:
+Define mechanisms for:
+- correction of errors;
+- updated artifact versions;
+- expressions of concern;
+- retraction or withdrawal;
+- linking notices to the article and artifact record.
 
-1. **Tool identification:** Specify which AI systems and versions were employed, noting exactly where they were applied (code, documentation, manuscript sections).
+Distinguish a corrected repository release from a change to the scholarly record. Preserve version history and explain changes.
 
-2. **Scope of assistance:** Describe the nature of support provided—examples include code generation, refactoring assistance, testing scaffolding, editorial review, or manuscript drafting.
+## 7. Duplicate publication and prior dissemination
 
-3. **Human verification confirmation:** Authors must affirm that human team members thoroughly reviewed, modified, and validated all AI-generated content while making primary architectural and design decisions.
+Preprints, theses, conference abstracts and prior repository releases may be compatible, subject to disclosure and the journal's final policy. Substantial duplicate publication is not acceptable. The policy must distinguish an open hardware release from a prior peer-reviewed article.
 
-**Prohibited AI interactions:** Conversational use of AI between authors and editors/reviewers is restricted, except for translation support.
+## 8. Safety, dual use and responsible publication
 
-**Author accountability:** Submitting authors bear complete responsibility for accuracy, originality, licensing compliance, and ethical/legal standards of submitted materials. Incomplete or inaccurate AI disclosures constitute ethical violations with consequences ranging from desk rejection to institutional notification.
+Editors may request additional risk analysis, restrict details where legally/ethically required, or reject work whose publication would create unacceptable harm. Do not publish a blanket assurance that all open hardware is safe.
 
-### Reviewer AI usage
+## 9. Accessibility and inclusion
 
-Reviewers may employ AI tools for non-substantive tasks (grammar checking, code contextualization) requiring brief disclosure at review conclusion.
+Use accessible web and document formats where feasible. Provide clear language, predictable processes and reasonable accommodations. Avoid review criteria that unnecessarily privilege expensive equipment or well-funded laboratories.
 
-**Critical constraint:** All evaluative determinations—scoring, recommendations, originality assessments, and compliance judgments—must reflect human reviewer judgment exclusively.
+## 10. Complaints and appeals
+
+Publish contact route, responsible role, expected acknowledgement and escalation path. Appeals address process or material factual error, not merely disagreement with scientific judgement.
+
+## 11. Privacy and data protection
+
+Collect only necessary personal data. Define controller/processor roles, retention, access controls and international data transfers with the eventual host. Do not assume GitHub public issues are appropriate for personal or sensitive information.
+
+## 12. Policy approval
+
+Policies must be approved by the founding editorial board and host organization before launch. Record versions, effective dates and change history.
+
+## 13. Future indexing readiness
+
+The proposed short article format includes a substantive technical
+contribution and evidence, with details in the reviewed repository; see
+the [author guidelines](submitting.md#3-article-content). Specialist
+review and the technical section support scholarly quality, but neither a
+specific section nor this format guarantees indexing.
+
+As checked on 2026-12-10, [Scopus selection criteria](https://www.elsevier.com/products/scopus/content/content-policy-and-selection)
+include a public peer-review description, registered ISSN, publication
+history, regular publication, English titles and abstracts, and a public
+publication-ethics statement. Its assessment also considers academic
+contribution, clarity and fit to scope, editorial policy, distribution of
+editors and authors, journal standing, regularity and online availability.
+These are journal-level criteria, not requirements that every article use a
+particular technical heading. Recheck requirements when preparing an
+application; Web of Science requirements have not yet been verified.
+
+As checked on 2026-12-10, the [DOAJ application guide](https://doaj.org/apply/guide/)
+requires, among other things, a registered ISSN, public editorial and peer
+review information, at least two independent reviewers per article for a
+journal like JOSH, immediate open access under an open licence, and clear
+publisher and contact information. It requires a statement of all author
+charges, including an explicit statement if there are none; JOSH has not yet
+decided its charges or funding model.
+
+DOAJ requires active publication of at least five research articles per year.
+Before applying, a new journal must also have more than one year of publication
+history **or** at least ten open-access research articles. Whether particular
+article types count should be confirmed with DOAJ. The guide also limits
+editorial endogeny to 25% in each of the latest two issues, or in the last
+calendar year for continuous publication. Long-term article archiving and
+persistent article identifiers are recommended, not DOAJ inclusion
+requirements. These thresholds do not guarantee selection and may change.
+
+JOSH has not secured indexing, an ISSN or a DOI provider. Publication
+infrastructure, policies, editorial capacity and a demonstrable publication
+record remain prerequisites to assess with the eventual host and editorial
+body.

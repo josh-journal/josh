@@ -172,7 +172,7 @@ feature "Onboarding" do
       end
 
       expect(onboarding.reload.invited_to_team_at).to be_present
-      expect(page).to have_content("@lauraedits33 invited to GitHub Open Journals' editors team")
+      expect(page).to have_content("@lauraedits33 invited to the JOSH editors' team")
 
       expect(Repository).to receive(:invite_to_editors_team).with("lauraedits33").and_return(true)
       within("#pending-editors") do
@@ -180,7 +180,7 @@ feature "Onboarding" do
         click_link "Re-send invitation to join GitHub organization"
       end
 
-      expect(page).to have_content("@lauraedits33 invited to GitHub Open Journals' editors team")
+      expect(page).to have_content("@lauraedits33 invited to the JOSH editors' team")
     end
 
     scenario "Pending editors already in the GH editors team are detected" do

@@ -1,11 +1,19 @@
 module Repository
   def self.config
+    if JoshTrial.integrated?
+      return {
+        ENV.fetch("JOSH_TRIAL_REVIEWS_REPOSITORY") => {
+          "papers" => ENV.fetch("JOSH_TRIAL_PAPERS_REPOSITORY"),
+          "editor_team_id" => ENV.fetch("JOSH_TRIAL_EDITOR_TEAM_ID").to_i
+        }
+      }
+    end
     return @config if @config
     YAML.load_file(Rails.root.join("config/repository.yml"))
   end
 
   def self.nwo
-    config.keys.first
+    config.keys.first || raise("JOSH review repository is not configured")
   end
 
   def self.papers
@@ -13,12 +21,16 @@ module Repository
   end
 
   def self.editors
+    return Editor.active.pluck(:login).map { |login| "@#{login}" }.sort if JoshTrial.simulated?
+
     Rails.cache.fetch("repository.editors", expires_in: 3.hours) do
       GITHUB.team_members(config[nwo]["editor_team_id"]).collect { |e| "@#{e.login}" }.sort
     end
   end
 
   def self.invite_to_editors_team(editor_handle)
+    raise "GitHub team invitations are disabled in test mode" if JoshTrial.enabled?
+
     invitee_id = begin
       Octokit.user(editor_handle).id
     rescue Octokit::NotFound

@@ -1,8 +1,11 @@
+# Retained JOSS values below are test fixtures for the inherited integration suite only.
+# Never use this configuration for development or production.
 # Changing this file necessitates a server restart
-name: "The Journal of Open Source Software"
+name: "Journal of Open Source Hardware"
 abbreviation: "JOSS"
 issn: "2475-9066"
-tagline: "a <strong>developer friendly</strong> journal for research software packages."
+doi_prefix: "10.21105"
+tagline: "an independent initiative for open-source hardware; the journal and review workflow are being prepared."
 logo_url: "http://joss.theoj.org/logo_large.png"
 url: "http://joss.theoj.org"
 editor_email: "joss.theoj@gmail.com"
@@ -19,6 +22,7 @@ reviewers_url: "https://reviewers.joss.theoj.org"
 reviewers_signup_url: "https://reviewers.joss.theoj.org/join"
 reviewers_lookup_url: "https://reviewers.joss.theoj.org/lookup"
 product: "software" # the *thing* being submitted for review
+submissions_open: true
 submission_enquiry: |-
   **Project repository URL:** INSERT YOUR REPOSITORY LINK HERE
 

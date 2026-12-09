@@ -15,7 +15,7 @@ class BadgesController < ApplicationController
 
   def reviewed_by
     n_reviews = Paper.visible.where(":reviewer = ANY (reviewers)", reviewer: params[:reviewer]).count
-    @key = string_item("JOSS Reviews", COLORS[:gray])
+    @key = string_item("JOSH Reviews", COLORS[:gray])
     @value = string_item(n_reviews.to_s, COLORS[:blue], @key[:outer_width])
     @badge_width = @key[:outer_width] + @value[:outer_width]
 
@@ -28,7 +28,7 @@ class BadgesController < ApplicationController
   def edited_by
     login = params[:editor].to_s.delete_prefix('@').downcase
     n_edits = Paper.joins(:editor).where("lower(editors.login) = ?", login).count
-    @key = string_item("JOSS Editor", COLORS[:gray])
+    @key = string_item("JOSH Editor", COLORS[:gray])
     @value = string_item(n_edits.to_s, COLORS[:purple], @key[:outer_width])
     @badge_width = @key[:outer_width] + @value[:outer_width]
 

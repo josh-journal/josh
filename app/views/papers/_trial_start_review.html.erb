@@ -1,0 +1,16 @@
+<% if JoshTrial.enabled? && current_user&.aeic? && @paper&.review_pending? %>
+  <div class="container">
+    <h2>Start test review</h2>
+    <%= form_tag(start_review_paper_path(@paper)) do %>
+      <div class="form-group">
+        <%= label_tag :editor, "Editor" %>
+        <%= select_tag :editor, options_for_select(Editor.active.pluck(:login), current_user.editor.login), class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= label_tag :reviewer, "Reviewer GitHub handles (comma-separated)" %>
+        <%= text_field_tag :reviewer, nil, class: "form-control", required: true %>
+      </div>
+      <%= submit_tag "Start test review", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,6 @@
+<% if JoshTrial.enabled? %>
+  <div class="alert alert-warning text-center mb-0" role="status">
+    TEST ENVIRONMENT — submissions and review records are not official.
+    <% if JoshTrial.simulated? %>ORCID, GitHub issues, and email delivery are simulated.<% end %>
+  </div>
+<% end %>

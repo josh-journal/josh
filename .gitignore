@@ -16,6 +16,7 @@
 !/log/.keep
 /tmp
 /.env
+/.venv-docs
 .DS_Store
 .byebug_history
 

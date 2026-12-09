@@ -7,11 +7,16 @@ class ApplicationController < ActionController::Base
   # Prevent CSRF attacks by raising an exception.
   # For APIs, you may want to use :null_session instead.
   protect_from_forgery with: :exception
+  before_action :protect_simulated_integrations
 
   def require_user
     unless current_user
       flash[:error] = "Please login first"
-      redirect_back fallback_location: :root
+      if JoshTrial.enabled?
+        redirect_to :root
+      else
+        redirect_back fallback_location: :root
+      end
       false # throw :abort
     end
   end
@@ -50,6 +55,14 @@ class ApplicationController < ActionController::Base
   end
 
 private
+
+  def protect_simulated_integrations
+    return unless JoshTrial.enabled?
+    return unless controller_name == "dispatch" || controller_name == "onboardings" ||
+      (controller_name == "papers" && action_name == "show" && request.format.pdf?)
+
+    render plain: "This integration is unavailable in test mode.", status: :forbidden
+  end
 
   def current_user
     @current_user ||= User.find(session[:user_id]) if session[:user_id]

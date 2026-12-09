@@ -7,9 +7,9 @@ RSpec.describe BadgesController, type: :controller do
     let(:editor) { create(:editor, login: "editor-jane") }
 
     # Pulls the count out of the SVG's aria-label, which is rendered as
-    # `aria-label="JOSS Editor: 3"` by app/views/badges/badge.svg.erb.
+    # `aria-label="JOSH Editor: 3"` by app/views/badges/badge.svg.erb.
     def rendered_count
-      response.body[/aria-label="JOSS Editor: (\d+)"/, 1]
+      response.body[/aria-label="JOSH Editor: (\d+)"/, 1]
     end
 
     it "renders an SVG badge for the editor" do
@@ -17,7 +17,7 @@ RSpec.describe BadgesController, type: :controller do
 
       expect(response).to be_successful
       expect(response.content_type).to include("image/svg+xml")
-      expect(response.body).to include('aria-label="JOSS Editor:')
+      expect(response.body).to include('aria-label="JOSH Editor:')
     end
 
     it "counts papers edited by the given editor" do

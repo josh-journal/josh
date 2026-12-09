@@ -9,7 +9,7 @@ import "Chart.bundle"
 // Bootstrap
 import "bootstrap"
 
-// Custom JOSS files
+// Custom application files
 import "custom/loading_jquery"
 import "custom/editors"
 import "custom/home"

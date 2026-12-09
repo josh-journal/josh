@@ -1,0 +1,2 @@
+class TrialIssue < ApplicationRecord
+end

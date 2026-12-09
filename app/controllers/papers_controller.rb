@@ -3,6 +3,7 @@ require 'open-uri'
 class PapersController < ApplicationController
   include SettingsHelper
 
+  before_action :redirect_if_submissions_closed, only: %w(new create)
   before_action :require_user, only: %w(new create)
   before_action :require_complete_profile, only: %w(create)
   before_action :require_aeic, only: %w(start_meta_review start_review change_state change_track update_metadata admin)
@@ -155,9 +156,13 @@ class PapersController < ApplicationController
   end
 
   def start_review
-    @paper = Paper.find_by_sha(params[:id])
+    @paper = Paper.find_by_sha!(params[:id])
+    editor = params[:editor].to_s.strip.delete_prefix("@")
+    reviewers = params[:reviewer].to_s.split(",", -1).map { |handle| handle.strip.delete_prefix("@") }
+    valid_reviewers = reviewers.present? && reviewers.all? { |handle| handle.match?(/\A[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?\z/i) }
+    valid_editor = editor.present? && Editor.where("lower(login) = ?", editor.downcase).exists?
 
-    if @paper.start_review!(params[:reviewer], params[:editor])
+    if @paper.review_pending? && valid_editor && valid_reviewers && @paper.start_review!(editor, reviewers.join(","))
       flash[:notice] = "Review started"
       redirect_to paper_path(@paper)
     else
@@ -167,9 +172,9 @@ class PapersController < ApplicationController
   end
 
   def start_meta_review
-    @paper = Paper.find_by_sha(params[:id])
+    @paper = Paper.find_by_sha!(params[:id])
 
-    if @paper.start_meta_review!(params[:editor], current_user.editor)
+    if @paper.submitted? && @paper.start_meta_review!(params[:editor].to_s, current_user.editor)
       flash[:notice] = "Review started"
       redirect_to paper_path(@paper)
     else
@@ -318,11 +323,8 @@ class PapersController < ApplicationController
   end
 
   def valid_doi?
-    if params[:doi] && params[:doi].include?("10.21105")
-      return true
-    else
-      return false
-    end
+    prefix = setting(:doi_prefix)
+    prefix.present? && params[:doi].to_s.start_with?("#{prefix}/#{setting(:abbreviation).downcase}.")
   end
 
   def create
@@ -359,6 +361,13 @@ class PapersController < ApplicationController
   end
 
   private
+
+  def redirect_if_submissions_closed
+    return if Rails.application.settings[:submissions_open]
+
+    flash[:notice] = "JOSH submissions are not open yet."
+    redirect_to root_path
+  end
 
   def sanitize_page_param
     page = Array.wrap(params[:page]).first.to_s.to_i

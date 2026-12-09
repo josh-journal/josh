@@ -11,6 +11,11 @@ class DispatchController < ApplicationController
   respond_to :json
 
   def github_receiver
+    if ENV["GH_SECRET"].blank?
+      Rails.logger.error("GitHub webhook secret is not configured")
+      return head :service_unavailable
+    end
+
     webhook = Issue::Webhook.new(secret_token: ENV["GH_SECRET"],
                                  origin: Rails.application.settings["reviews"],
                                  accept_events: ["issues", "issue_comment"])
@@ -25,7 +30,7 @@ class DispatchController < ApplicationController
   end
 
   def api_assign_editor
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.find_by_meta_review_issue_id(params[:id])
       paper = Paper.find_by_review_issue_id(params[:id]) if paper.nil?
       editor_params = params[:editor].gsub(/^\@/, "")
@@ -38,7 +43,7 @@ class DispatchController < ApplicationController
   end
 
   def api_editor_invite
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.find_by_meta_review_issue_id(params[:id])
       return head :unprocessable_entity unless paper
       if paper.invite_editor(params[:editor])
@@ -52,7 +57,7 @@ class DispatchController < ApplicationController
   end
 
   def api_assign_reviewers
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.find_by_meta_review_issue_id(params[:id])
       paper = Paper.find_by_review_issue_id(params[:id]) if paper.nil?
       return head :unprocessable_entity unless paper
@@ -63,7 +68,7 @@ class DispatchController < ApplicationController
   end
 
   def api_update_paper_info
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.find_by_meta_review_issue_id(params[:id])
       paper = Paper.find_by_review_issue_id(params[:id]) if paper.nil?
       return head :unprocessable_entity unless paper
@@ -77,7 +82,7 @@ class DispatchController < ApplicationController
   end
 
   def api_reject
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.where('review_issue_id = ? OR meta_review_issue_id = ?', params[:id], params[:id]).first
       return head :unprocessable_entity unless paper
       if paper.reject!
@@ -91,7 +96,7 @@ class DispatchController < ApplicationController
   end
 
   def api_withdraw
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.where('review_issue_id = ? OR meta_review_issue_id = ?', params[:id], params[:id]).first
       return head :unprocessable_entity unless paper
       if paper.withdraw!
@@ -105,7 +110,7 @@ class DispatchController < ApplicationController
   end
 
   def api_start_review
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       @paper = Paper.find_by_meta_review_issue_id(params[:id])
       if @paper.start_review!(params[:editor], params[:reviewers], params[:branch])
         render json: @paper.to_json, status: '201'
@@ -118,7 +123,7 @@ class DispatchController < ApplicationController
   end
 
   def api_deposit
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       @paper = Paper.find_by_review_issue_id(params[:id])
 
       if params[:metadata]
@@ -151,7 +156,7 @@ class DispatchController < ApplicationController
   end
 
   def api_retract
-    if params[:secret] == ENV['BOT_SECRET']
+    if bot_authorized?
       paper = Paper.find_by_doi!(params[:doi])
       return head :unprocessable_entity if paper.retracted?
 
@@ -198,4 +203,16 @@ class DispatchController < ApplicationController
     end
   end
 
+  private
+
+  def bot_authorized?
+    secret = ENV["BOT_SECRET"]
+    if secret.blank?
+      Rails.logger.error("Editorial bot secret is not configured")
+      return false
+    end
+
+    provided = params[:secret]
+    provided.is_a?(String) && ActiveSupport::SecurityUtils.secure_compare(provided, secret)
+  end
 end

@@ -1,0 +1,124 @@
+Testing the editorial workflow
+==============================
+
+This is a test environment, not an open journal or an official submission
+service. Two modes are available: ``simulated`` uses local test identities and
+issues; ``integrated`` uses ORCID Sandbox and explicitly configured GitHub test
+repositories. The normal application defaults to ``off``.
+
+Local simulated trial
+---------------------
+
+With Docker running, from the repository root:
+
+.. code-block:: sh
+
+   JOSH_PORT=3002 docker compose -p josh-trial -f compose.yaml -f compose.trial.yaml up --build
+
+Visit http://localhost:3002 and enter ``trial`` / ``trial`` in the browser's
+access prompt. These are shared, intentionally weak credentials **only for
+local use**. The app binds to localhost. Choose **Test author**, submit a test
+paper, then log out and choose **Test editor**. From the incoming dashboard,
+open the paper, start pre-review, then start review with a test reviewer handle.
+The links point to local simulated issues. PostgreSQL and Elasticsearch data
+persist in the separate ``josh-trial`` Compose project's volumes.
+
+Press Ctrl+C and run:
+
+.. code-block:: sh
+
+   docker compose -p josh-trial -f compose.yaml -f compose.trial.yaml down
+
+Do not add ``-v`` unless you explicitly want to delete that project's data.
+The regular Compose environment and its volumes are separate.
+
+Integrated trial
+----------------
+
+This mode can create **real GitHub issues**. Use a dedicated test organization,
+two distinct disposable repositories and a least-privilege token with access
+only to those resources. Do not use production or upstream credentials, teams,
+repositories, databases, Redis or Elasticsearch. The repository name check
+is a guardrail, not proof that resources are safe.
+
+Set these variables in the local shell or the hosting provider's secret manager:
+
+* ``JOSH_TRIAL_MODE=integrated``.
+* ``ORCID_KEY`` and ``ORCID_SECRET``: credentials registered with ORCID Sandbox,
+  with the app callback URL ``<site URL>/auth/orcid/callback``.
+* ``GH_TOKEN``: a restricted token for the test organization.
+* ``JOSH_TRIAL_REVIEWS_REPOSITORY`` and ``JOSH_TRIAL_PAPERS_REPOSITORY``:
+  distinct ``owner/repository`` names. Each repository name must contain a
+  separated ``test``, ``testing``, ``staging`` or ``sandbox`` component.
+* ``JOSH_TRIAL_EDITOR_TEAM_ID``: numeric ID of the test organization's editor
+  team; the token must be able to read its members.
+* ``JOSH_TRIAL_EDITOR_ORCID``: the sandbox ORCID identifier for the test editor.
+* ``JOSH_TRIAL_EDITOR_LOGIN``: the editor's test GitHub username.
+
+Locally, run the same Compose command as above with these variables exported.
+The default site URL is ``http://localhost:3002`` when ``JOSH_PORT=3002``.
+Register the exact callback supported by your Sandbox application. The editor
+record is created when the configured sandbox ORCID account signs in. The
+simulated login buttons are unavailable in integrated mode.
+
+The Sandbox authorization redirect is covered by an automated test, but a real
+ORCID login, GitHub integration and complete workflow have not been verified
+with actual test credentials.
+
+Preparing a restricted web staging service
+-------------------------------------------
+
+``Dockerfile.staging`` is a candidate Render Docker web service image; it
+precompiles assets, migrates the database, initializes the search index if
+needed and listens on ``PORT``. It refuses to start without a trial mode. No
+Render deployment has been made. Before deploying, provision isolated
+PostgreSQL, Redis and Elasticsearch services and verify network access, TLS,
+backups and provider compatibility. Do not expose local Compose services to the
+internet or point staging at production resources. Search indexes and trial
+data must be independent of other environments.
+
+In the service's secret manager configure:
+
+* ``JOSH_TRIAL_MODE=simulated`` initially.
+* ``JOSH_TRIAL_USERNAME`` and ``JOSH_TRIAL_PASSWORD`` with unique credentials;
+  the password must have at least 16 characters. These protect the site with
+  HTTP Basic authentication and must never be the local ``trial`` credentials.
+* ``SECRET_KEY_BASE``: a securely generated Rails secret, kept private and
+  stable across restarts. Generate one with ``bin/rails secret``.
+* ``JOSH_TRIAL_DATABASE_URL``: the URL of the dedicated PostgreSQL database.
+  Do not set ``DATABASE_URL`` in the web service.
+* ``REDIS_URL`` and ``ELASTICSEARCH_URL`` for the dedicated services.
+* ``JOSH_SITE_URL``: the exact HTTPS origin of the staging service, matching
+  the incoming host. TLS termination must be configured on the trusted proxy.
+* For integrated mode, additionally configure the Sandbox and test GitHub
+  variables listed above.
+
+Set the Dockerfile path to ``Dockerfile.staging``. The image expects the
+database to exist already. The app enforces HTTPS and protects assets and
+pages with HTTP Basic; any hosting health check must support that protection
+or use an appropriate network-level check. After deployment, verify access
+control, redirects, assets, migration, search and backups before sharing it.
+Do not publish secrets in the repository or deployment logs.
+
+Limitations
+-----------
+
+Only the submission, pre-review and review-start flow is simulated, not the
+complete editorial bot. Bot APIs, GitHub webhooks, editor onboarding and PDF
+generation are disabled in both trial modes; email delivery is disabled in
+staging and simulated submissions. DOI deposit, Inara, Buffy, notifications,
+and the full review lifecycle are not verified. Do not use this setup as
+production or rely on it for confidential or irreplaceable submissions.
+
+The pilot form does not capture contribution type, critical reviews or associated hardware as
+separate fields and does not check the proposed six-month public history. It
+currently expects a Git repository; the editorial draft permits equivalent
+public platforms without requiring a Git workflow, and reviews are exempt
+from the six-month repository-age proposal. The checklist is a draft,
+not an automated eligibility decision. A confidential disclosure route has
+not been established; do not enter sensitive information into test forms or
+public issues.
+
+Inherited scheduled editorial emails, branch cleanup and Portico deposits are
+blocked in trial mode. See :doc:`operations` for local backup and restore
+verification and the remaining operational prerequisites.

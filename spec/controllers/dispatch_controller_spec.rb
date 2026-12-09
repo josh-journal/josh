@@ -43,6 +43,43 @@ describe DispatchController, type: :controller do
       @paper.reload
     end
 
+    describe "webhook retries", type: :request do
+      it "records a redelivered comment only once" do
+        paper = create(:paper, meta_review_issue_id: 78)
+        2.times do
+          post '/dispatch', params: editorialbot_pre_review_comment, headers: headers(:issue_comment, editorialbot_pre_review_comment)
+          expect(response).to be_ok
+        end
+
+        expect(paper.reload.activities.dig("issues", "commenters", "pre-review", "editorialbot")).to eq(1)
+        expect(paper.activities.dig("issues", "comments").size).to eq(1)
+        expect(paper.issue_comments.count).to eq(1)
+      end
+
+      it "rolls back activity when recording a comment fails, allowing a retry" do
+        paper = create(:paper, meta_review_issue_id: 78)
+        allow(IssueComment).to receive(:create!).and_raise(ActiveRecord::ActiveRecordError, "test failure")
+
+        expect {
+          post '/dispatch', params: editorialbot_pre_review_comment, headers: headers(:issue_comment, editorialbot_pre_review_comment)
+        }.to raise_error(ActiveRecord::ActiveRecordError, "test failure")
+        expect(paper.reload.activities).to eq({})
+        expect(paper.issue_comments).to be_empty
+
+        allow(IssueComment).to receive(:create!).and_call_original
+        post '/dispatch', params: editorialbot_pre_review_comment, headers: headers(:issue_comment, editorialbot_pre_review_comment)
+        expect(response).to be_ok
+        expect(paper.reload.issue_comments.count).to eq(1)
+      end
+
+      it "rejects webhook requests when the webhook secret is not configured" do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("GH_SECRET").and_return(nil)
+        post '/dispatch', params: editorialbot_pre_review_comment
+        expect(response).to have_http_status(:service_unavailable)
+      end
+    end
+
     it "should detect invalid signature" do
       expect(response).to be_forbidden
       expect(response.headers['Msg']).to eq("Signatures didn't match!")
@@ -227,6 +264,20 @@ describe DispatchController, type: :controller do
   end
 
   describe "POST #api_start_review" do
+
+    it "rejects an absent bot secret even when no secret was supplied" do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("BOT_SECRET").and_return(nil)
+      post :api_start_review
+      expect(response).to be_forbidden
+    end
+
+    it "rejects a blank configured bot secret" do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("BOT_SECRET").and_return("")
+      post :api_start_review, params: { secret: "" }
+      expect(response).to be_forbidden
+    end
 
     it "with no API key" do
       post :api_start_review

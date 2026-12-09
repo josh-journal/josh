@@ -11,6 +11,10 @@ class HomeController < ApplicationController
   def about
   end
 
+  def trial_hardware_checklist
+    head :not_found unless JoshTrial.enabled?
+  end
+
   def dashboard
     if params[:editor]
       @editor = Editor.find_by_login(params[:editor])

@@ -28,7 +28,7 @@ jobs:
         run: |
           echo $ELASTICSEARCH_URL
           curl -fsSL "$ELASTICSEARCH_URL/_cat/health?h=status"
-          curl -X PUT $ELASTICSEARCH_URL/joss-production
+          curl -X PUT $ELASTICSEARCH_URL/josh-production
       - name: Run tests
         env:
           ELASTICSEARCH_URL: http://localhost:9200
@@ -40,3 +40,34 @@ jobs:
           bin/rails db:create
           bin/rails db:schema:load
           bin/rails spec
+      - name: Test simulated editorial workflow
+        env:
+          ELASTICSEARCH_URL: http://localhost:9200
+          PGUSER: postgres
+          PGPASSWORD: secret
+          RAILS_ENV: test
+          GH_SECRET: local-test-only
+          JOSH_TRIAL_MODE: simulated
+          JOSH_TRIAL_USERNAME: trial
+          JOSH_TRIAL_PASSWORD: trial
+        run: bundle exec rspec spec/requests/trial_workflow_spec.rb spec/tasks/trial_safety_spec.rb spec/lib/josh_trial_spec.rb
+      - name: Test ORCID Sandbox configuration without external calls
+        env:
+          ELASTICSEARCH_URL: http://localhost:9200
+          PGUSER: postgres
+          PGPASSWORD: secret
+          RAILS_ENV: test
+          GH_SECRET: local-test-only
+          JOSH_TRIAL_MODE: integrated
+          JOSH_TRIAL_USERNAME: trial
+          JOSH_TRIAL_PASSWORD: trial
+          JOSH_SITE_URL: https://staging.example.invalid
+          ORCID_KEY: sandbox-test-key
+          ORCID_SECRET: sandbox-test-secret
+          GH_TOKEN: sandbox-test-token
+          JOSH_TRIAL_REVIEWS_REPOSITORY: example/josh-test-reviews
+          JOSH_TRIAL_PAPERS_REPOSITORY: example/josh-test-papers
+          JOSH_TRIAL_EDITOR_TEAM_ID: 12345
+          JOSH_TRIAL_EDITOR_ORCID: 0000-0000-0000-0001
+          JOSH_TRIAL_EDITOR_LOGIN: trial-editor
+        run: bundle exec rspec spec/requests/trial_integrated_spec.rb

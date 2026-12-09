@@ -1,5 +1,5 @@
 ** Your custom dashboard: **
-View here: http://joss.theoj.org/dashboard/<%= @editor %>
+View here: <%= setting(:url) %>/dashboard/<%= @editor %>
 
 <% if @assigned_issues.any? %>
 Here are the papers you are currently editing:
@@ -13,7 +13,7 @@ Here are the papers you are currently editing:
   <% end %>
 
 <% else %>
-You don't seem to be editing any papers. Please consider volunteering to edit one of the pending papers above.
+No papers are currently assigned to you.
 <% end %>
 
 <% if @closed_issues.any? %>

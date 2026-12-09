@@ -1,0 +1,13 @@
+.git
+.bundle
+.env
+.env.*
+.venv-docs
+config/master.key
+config/credentials/*.key
+log
+tmp
+storage
+vendor/bundle
+node_modules
+docs/_build

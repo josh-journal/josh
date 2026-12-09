@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with the application or its documentation.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not include credentials, personal data, private
+        submissions or security-sensitive information. No confidential reporting
+        channel has been established yet.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use test data and remove secrets or personal information from screenshots and logs.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, operating system, and whether this was local development or the pilot.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue
+      options:
+        - label: I understand that this issue is public and does not contain sensitive information.
+          required: true

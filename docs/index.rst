@@ -1,74 +1,74 @@
-Journal of Open Source Software
-===============================
+Journal of Open Source Hardware (JOSH)
+======================================
 
-The `Journal of Open Source Software <http://joss.theoj.org/>`_ (JOSS) is a developer friendly journal for research software packages.
+.. image:: ../app/assets/images/josh-logo.png
+   :alt: JOSH emblem, adapted from the JOSS logo
+   :width: 90px
 
-JOSS is an academic journal (ISSN 2475-9066) with a formal peer-review process that is designed to *improve the quality of the software submitted*. Upon acceptance into JOSS, we mint a CrossRef DOI for your paper and we list it on the `JOSS website <http://joss.theoj.org/>`_.
+JOSH is an independent initiative. The website, editorial policies, and review workflow are being prepared; submissions are not open.
 
-About this site
----------------
+JOSH is not affiliated with Open Journals.
 
-This site contains documentation for authors interested in submitting to JOSS, reviewers who have generously volunteered their time to review submissions, and editors who manage the JOSS editorial process.
+The application source code is available in the `JOSH GitHub repository <https://github.com/josh-journal/josh>`_.
 
-If you're interested in learning more about JOSS, you might want to read:
+.. warning::
 
-- `Our announcement blog post <http://www.arfon.org/announcing-the-journal-of-open-source-software>`_ describing some of the motivations for starting a new journal
-- `Preparing JOSS for a generative AI future: From code to human creativity and design <https://blog.joss.theoj.org/2026/01/preparing-joss-for-a-generative-ai-future>`_ - a Jan. 2026 blog post about changes we made in response to the growth of generative AI
-- `A 2018 paper in Computing in Science and Engineering <https://doi.org/10.1109/MCSE.2018.03221930>`_ introducing JOSS
-- `A 2018 paper in PeerJ CS <https://doi.org/10.7717/peerj-cs.147>`_ describing the first year of JOSS
-- `A 2025 paper in the Journal of Librarianship and Scholarly Communication <https://doi.org/10.31274/jlsc.18285>`_ about JOSS's bringing open-source software practices to the scholarly publishing community
-- The `about page <http://joss.theoj.org/about>`_ on the main JOSS site
-
-
-Submitting a paper to JOSS
---------------------------
-
-If you'd like to submit a paper to JOSS, please read the author submission guidelines in the :doc:`submitting` section.
-
-Sponsors and affiliates
------------------------
-
-.. image:: images/sponsors.png
-  :alt: OSI & NumFOCUS
-
-JOSS is a proud affiliate of the `Open Source Initiative <https://opensource.org/>`_. As such, we are committed to public support for open source software and the role OSI plays therein. In addition, Open Journals (the parent entity behind JOSS) is a `NumFOCUS-sponsored project <https://www.numfocus.org/project/open-journals>`_.
+   Editorial guidance and policies on this site are drafts for consultation
+   and pilot testing. They have not been approved and do not authorize
+   submissions or establish publication services.
 
 .. toctree::
-  :caption: Author Guides
-  :maxdepth: 5
+   :maxdepth: 2
+   :caption: Author guides
 
-  submitting
-  paper
-  example_paper
-  policies
-
-.. toctree::
-  :caption: Reviewer Guides
-  :maxdepth: 5
-
-  reviewer_guidelines
-  review_criteria
-  review_checklist
+   scope
+   submitting
+   licensing
+   policies
+   COI
 
 .. toctree::
-  :caption: Editor Guides
-  :maxdepth: 2
+   :maxdepth: 1
+   :caption: Draft manuscript templates
 
-  editing
-  expectations
-  editor_onboarding
-  editor_tips
-  sample_messages
-  eic_guide
+   Hardware metapaper <templates/hardware-metapaper>
+   Hardware-focused dataset <templates/hardware-dataset>
+   Hardware-focused protocol <templates/hardware-protocol>
+   Critical review <templates/hardware-review>
 
 .. toctree::
-  :caption: The Editorial Bot
-  :maxdepth: 2
+   :maxdepth: 2
+   :caption: Reviewer guides
 
-  editorial_bot
+   reviewer_guidelines
+   review_criteria
+   hardware-pilot
 
 .. toctree::
-  :caption: Developer Guides
-  :maxdepth: 2
+   :maxdepth: 2
+   :caption: Editor guides
 
-  installing
+   editing
+   editorial_workflow
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Community and strategy
+
+   editorial-status
+   CODE_OF_CONDUCT
+   CONTRIBUTING
+   positioning
+   expressions/author-expression-of-interest
+   expressions/editor-expression-of-interest
+   expressions/reviewer-expression-of-interest
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Platform and operations
+
+   getting-started
+   testing
+   architecture
+   operations
+   publishing

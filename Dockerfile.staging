@@ -1,0 +1,13 @@
+FROM ruby:3.4.12-trixie
+
+WORKDIR /app
+
+COPY Gemfile Gemfile.lock .ruby-version ./
+RUN gem install bundler -v 4.0.6 --no-document \
+    && bundle _4.0.6_ config set --local frozen true \
+    && bundle _4.0.6_ install --jobs 4 --retry 2
+
+COPY . .
+RUN RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
+
+CMD ["bash", "-lc", "if [ \"$JOSH_TRIAL_MODE\" != simulated ] && [ \"$JOSH_TRIAL_MODE\" != integrated ]; then echo 'JOSH_TRIAL_MODE must be simulated or integrated' >&2; exit 1; fi; bin/rails db:migrate && bin/rails runner 'Paper.reindex unless Paper.search_index.exists?' && exec bin/rails server -b 0.0.0.0 -p \"${PORT:-3000}\" --pid /tmp/josh-server.pid"]

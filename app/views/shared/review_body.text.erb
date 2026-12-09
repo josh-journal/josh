@@ -21,18 +21,9 @@ Markdown: [![status](<%= url %>/papers/<%= paper.sha %>/status.svg)](<%= url %>/
 
 Please avoid lengthy details of difficulties in the review thread. Instead, please create a new issue in the <a href="<%= paper.repository_url %>" target="_blank">target repository</a> and link to those issues (especially acceptance-blockers) by leaving comments in the review thread below. (For completists: if the target issue tracker is also on GitHub, linking the review thread in the issue or vice versa will create corresponding breadcrumb trails in the link target.)
 
-## Reviewer instructions & questions
+## Reviewer instructions
 
-<%= reviewers.join(' & ').html_safe %>, your review will be checklist based. Each of you will have a separate checklist that you should update when carrying out your review.
-First of all you need to run this command in a separate comment to create the checklist:
-
-```
-@<%= Rails.application.settings["bot_username"] || "botname" %> generate my checklist
-```
-
-The reviewer guidelines are available here: https://joss.readthedocs.io/en/latest/reviewer_guidelines.html. Any questions/concerns please let <%= editor %> know.
-
-✨ **Please start on your review when you are able; the expectation is that it will take 2-4 weeks to complete.** ✨ 
+JOSH review guidelines and checklists are not yet approved. Do not use this template to start a review until the JOSH workflow is configured.
 
 
 ## Checklists

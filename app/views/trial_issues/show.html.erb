@@ -1,0 +1,8 @@
+<div class="container">
+  <h1><%= @issue.title %></h1>
+  <p>Simulated issue #<%= @issue.id %> — no GitHub issue was created.</p>
+  <pre style="white-space: pre-wrap"><%= @issue.body %></pre>
+  <% @issue.comments.each do |comment| %>
+    <p><%= comment["body"] %></p>
+  <% end %>
+</div>

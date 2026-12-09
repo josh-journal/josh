@@ -3,6 +3,8 @@ require 'net/sftp'
 namespace :portico do
   desc "Deposit"
   task deposit: :environment do
+    raise "Portico deposits are disabled in trial mode" if JoshTrial.enabled?
+
     Paper.visible.not_archived.each do |paper|
       Net::SFTP.start(ENV['PORTICO_HOST'], ENV['PORTICO_USERNAME'], password: ENV['PORTICO_PASSWORD']) do |sftp|
         if sftp.dir.glob("/", "10.21105.#{paper.journal_id}.zip").any?

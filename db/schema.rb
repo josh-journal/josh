@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_21_000001) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_09_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "pg_stat_statements"
@@ -178,6 +178,18 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_21_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_tracks_on_name"
+  end
+
+  create_table "trial_issues", force: :cascade do |t|
+    t.string "title", null: false
+    t.text "body", null: false
+    t.jsonb "labels", default: [], null: false
+    t.jsonb "assignees", default: [], null: false
+    t.jsonb "comments", default: [], null: false
+    t.string "state", default: "open", null: false
+    t.datetime "closed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", id: :serial, force: :cascade do |t|

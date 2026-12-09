@@ -32,6 +32,20 @@ html {
     font-size: 0.75em;
 }
 
+.josh-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: normal;
+    max-width: calc(100% - 4rem);
+}
+
+.josh-brand-logo {
+    width: 48px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
 p {
     opacity: .9;
 }
@@ -318,57 +332,13 @@ TODO
     border-top: solid 1px #CCCBD4;
     position: relative;
 
-    .col-sm-6 {
-        padding: 2em 1em;
-    }
-
-    @media screen and (max-width: 500px) {
-      .col-sm-6:nth-of-type(1) {
-        padding: 2em 1em 0.5em 1em;
-      }
-
-      .col-sm-6:nth-of-type(2) {
-        padding: 0em 1em 2em 1em;
-      }
-    }
-
-    @media screen and (min-width: 576px) {
-        &:after {
-            content: '';
-            height: 100%;
-            position: absolute;
-            left: 50%;
-            top: 0;
-            border-left: solid 1px #CCCBD4;
-        }
-    }
-
-    &:before {
-        content: ('');
-        background-image: url(image_path('logo_medium.png'));
-        background-size: 80px 84px;
-        width: 80px;
-        height: 84px;
-        position: absolute;
-        top: -42px;
-        left: 50%;
-        transform: translateX(-40px);
-        pointer-events: none;
-        z-index: 10;
-        animation: float 3s ease-in-out infinite;
-    }
-
     p {
         max-width: 28em;
         margin: 0 auto;
     }
-
-    img {
-        margin: 1.5em;
-    }
 }
 
-.cc {
+.license-info {
     background-color: #2E294E;
     color: #D2C2FF;
     text-align: center;

@@ -1,6 +1,8 @@
 namespace :sync do
   desc "Papers cleanup"
   task cleanup_paper_branches: :environment do
+    raise "Branch cleanup is disabled in trial mode" if JoshTrial.enabled?
+
     reviews_repo = Rails.application.settings["reviews"]
     papers_repo = Rails.application.settings["papers_repo"]
     # Only check for issues in the last 3 days

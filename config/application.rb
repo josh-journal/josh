@@ -1,12 +1,14 @@
 require_relative "boot"
+require_relative "../lib/josh_trial"
 
 require "rails/all"
+require "rack/auth/basic"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-module Joss
+module Josh
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
@@ -26,6 +28,20 @@ module Joss
 
     attr_accessor :settings
     self.settings = YAML.load_file(Rails.root.join("config/settings-#{Rails.env}.yml")).with_indifferent_access
+    self.settings[:url] = ENV["JOSH_SITE_URL"] if Rails.env.development? && ENV["JOSH_SITE_URL"].present?
+
+    JoshTrial.validate!
+    if JoshTrial.enabled?
+      self.settings[:submissions_open] = true
+      self.settings[:reviews] = "trial/local" if JoshTrial.simulated?
+      self.settings[:reviews] = ENV.fetch("JOSH_TRIAL_REVIEWS_REPOSITORY") if JoshTrial.integrated?
+      self.settings[:papers_repo] = ENV.fetch("JOSH_TRIAL_PAPERS_REPOSITORY") if JoshTrial.integrated?
+      self.settings[:url] = ENV["JOSH_SITE_URL"] if ENV["JOSH_SITE_URL"].present?
+      config.hosts << URI.parse(ENV.fetch("JOSH_SITE_URL")).host if Rails.env.production?
+      config.middleware.insert_before ActionDispatch::Static, Rack::Auth::Basic, "JOSH test environment" do |username, password|
+        JoshTrial.authenticate(username, password)
+      end
+    end
 
     config.assets.precompile += %w(*.svg *.eot *.woff *.ttf)
   end
