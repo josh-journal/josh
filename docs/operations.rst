@@ -6,6 +6,10 @@ destructive commands against an existing database or volume. Production
 storage, access controls, retention, recovery objectives and procedures remain
 to be chosen and tested.
 
+For the separate Portainer stacks and their persistence and deployment
+limitations, see :doc:`portainer`. The local commands below do not address
+those stacks.
+
 Backup a local trial database
 -----------------------------
 

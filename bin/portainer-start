@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ ! "${POSTGRES_PASSWORD:-}" =~ ^[a-fA-F0-9]{32,}$ ]]; then
+  echo "POSTGRES_PASSWORD must be at least 32 hexadecimal characters" >&2
+  exit 1
+fi
+
+if [[ ${#SECRET_KEY_BASE} -lt 64 ]]; then
+  echo "SECRET_KEY_BASE must be at least 64 characters" >&2
+  exit 1
+fi
+
+ruby -ruri -e '
+  uri = URI.parse(ENV.fetch("JOSH_SITE_URL"))
+  abort "JOSH_SITE_URL must be an HTTPS origin without credentials, path, query or fragment" unless
+    uri.is_a?(URI::HTTPS) && uri.host && !uri.userinfo &&
+    (uri.path.empty? || uri.path == "/") && !uri.query && !uri.fragment
+'
+
+bin/rails db:prepare
+bin/rails runner 'Paper.reindex unless Paper.search_index.exists?'
+exec bin/rails server -b 0.0.0.0 -p 3000 --pid /tmp/josh-server.pid

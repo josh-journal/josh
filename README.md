@@ -18,7 +18,11 @@ Open <http://localhost:3001>. The first build downloads dependencies and may tak
 
 To use another port, run `JOSH_PORT=3002 docker compose up --build` and open <http://localhost:3002>. Stop with Ctrl+C, then run `docker compose down`. Do not add `-v` unless you intend to delete the local database and search data.
 
-This Compose setup is for local development only: its database password and unsecured Elasticsearch are not suitable for deployment. It does not configure editorial integrations or send development emails. Render or another host requires a separate production setup, managed services, secrets, and operational review.
+This Compose setup is for local development only: its database password and unsecured Elasticsearch are not suitable for deployment. It does not configure editorial integrations or send development emails.
+
+### Portainer and Cloudflare Tunnel
+
+Separate Git-based Portainer stacks are provided for a protected simulated trial and a public pre-launch website with submissions closed. Each includes its own database, Redis, search service and Cloudflare Tunnel connector. See [the Portainer guide](docs/portainer.rst) for prerequisites, configuration, security and operational limitations. They do not constitute an operational publishing workflow.
 
 ### Try the editorial workflow
 
