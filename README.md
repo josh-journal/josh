@@ -22,7 +22,7 @@ This Compose setup is for local development only: its database password and unse
 
 ### Deployment (Portainer and Cloudflare Tunnel)
 
-The public pre-launch website runs as a single Portainer stack, `compose.portainer.production.yaml`: Rails, PostgreSQL, daily database backups, Redis, Elasticsearch and a Cloudflare Tunnel connector for `josh-journal.online`. No host port is opened. All images are built from the single multi-stage `Dockerfile`. The documentation is published on GitHub Pages by `.github/workflows/docs.yml`. See [the deployment guide](docs/portainer.rst) for DNS, tunnel, contact email, secrets and verification steps.
+The public pre-launch website runs as a single Portainer stack, `compose.portainer.production.yaml`: Rails, PostgreSQL, daily database backups, Redis, Elasticsearch and a Cloudflare Tunnel connector for `josh-journal.online`. No host port is opened. All images are built from the single multi-stage `Dockerfile`. The documentation is published at <https://josh-journal.readthedocs.io/en/latest/>. See [the deployment guide](docs/portainer.rst) for DNS, tunnel, contact email, the Get involved form, secrets and verification steps.
 
 A password-protected simulated trial stack (`compose.portainer.trial.yaml`) is also available. Neither stack is an operational publishing workflow: Buffy, Inara, ORCID and DOI services are later phases.
 

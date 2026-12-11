@@ -17,13 +17,14 @@ the only way in is an outbound Cloudflare Tunnel.
    ├── redis            Redis 7                 │ internal: no Internet
    └── elasticsearch    search index            ┘
 
-   GitHub Pages ── docs.josh-journal.online (Sphinx documentation)
+   Read the Docs ── josh-journal.readthedocs.io (Sphinx documentation)
 
 The production stack is the **public pre-launch website**: it presents JOSH as
 a journal in formation, keeps official submissions closed and offers contact
-links for prospective authors, reviewers and editors. It does not include the
-editorial bot (Buffy), manuscript compilation (Inara), a DOI provider or email
-notifications; these are added in later phases (see `Next phases`_).
+a **Get involved** form for prospective authors, reviewers and editors, which
+is sent by email to the contact address. It does not include the editorial bot
+(Buffy), manuscript compilation (Inara) or a DOI provider; these are added in
+later phases (see `Next phases`_).
 
 A separate, password-protected simulated trial stack
 (``compose.portainer.trial.yaml``) is also available. Do not use either stack
@@ -50,26 +51,47 @@ stays registered at Namecheap.
 2. Contact address with Email Routing
 -------------------------------------
 
-The website shows ``contact@josh-journal.online``. Make it work before
-publishing the site:
+The public contact is ``contact@josh-journal.online``. The domain has no
+mailbox: Cloudflare Email Routing (free) receives messages for that address
+and forwards them to a personal mailbox. The Namecheap plan is irrelevant
+because Cloudflare now manages the domain's DNS.
 
-1. In Cloudflare: **Email > Email Routing**, enable it and let Cloudflare add
-   its MX and SPF records.
-2. Add a destination address (the mailbox that will read the messages) and
-   confirm it from the verification email.
-3. Create a custom address ``contact`` forwarding to that destination.
-4. Send a test message to ``contact@josh-journal.online``.
+1. In Cloudflare DNS, delete any ``MX`` records and the ``TXT`` SPF record
+   imported from Namecheap (``eforward*.registrar-servers.com``).
+2. **Email > Email Routing > Get started / Enable**, and let Cloudflare add its
+   ``MX``, SPF and DKIM records.
+3. **Destination addresses**: add the personal mailbox that should receive
+   the messages and confirm the verification email.
+4. **Routing rules > Custom address**: ``contact`` → that destination.
+5. From another account, send a test message to
+   ``contact@josh-journal.online`` and check that it arrives.
 
-Email Routing only receives and forwards. Replies are sent from the
-destination mailbox unless a sending service is configured later.
+Email Routing only receives and forwards. Replies are sent from the personal
+mailbox.
 
-Optionally create an external form (for example a Google Form or a
-self-hosted alternative) asking for name, affiliation, role
-(author/reviewer/editor), disciplines and competencies. Put its HTTPS link in
-``JOSH_INTEREST_FORM_URL``; the home page then shows an **Express your
-interest** button in addition to the email links. A form collecting personal
-data needs a short privacy notice stating who controls the data, why it is
-collected, how long it is kept and how to request deletion.
+Get involved form
+~~~~~~~~~~~~~~~~~
+
+The **Get involved** page (``/get-involved``) asks for name, email, optional
+GitHub username, role (author, reviewer, editor or several), optional notes and
+consent. Each message is sent to ``JOSH_CONTACT_EMAIL`` with the sender as
+*Reply-To*; nothing is stored in the database. A hidden honeypot field and a
+limit of five messages per client every ten minutes (using Cloudflare's
+``CF-Connecting-IP``) reduce spam.
+
+The form needs an outbound SMTP service, configured with ``SMTP_ADDRESS``,
+``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD`` and the sender address
+``JOSH_MAIL_FROM``. Without them the form is hidden and the site only shows the
+contact address. Two options:
+
+* **Gmail** (quickest): enable 2-Step Verification on the Google account,
+  create an *app password*, and set ``SMTP_ADDRESS=smtp.gmail.com``,
+  ``SMTP_PORT=587``, ``SMTP_USERNAME`` and ``JOSH_MAIL_FROM`` to the Gmail
+  address and ``SMTP_PASSWORD`` to the app password. Messages come from that
+  Gmail address.
+* **A transactional email service** (for example Brevo, Resend or Mailjet):
+  authenticate the domain with the DNS records the service provides (in
+  Cloudflare, DNS only) and send from ``no-reply@josh-journal.online``.
 
 3. Create the tunnel
 --------------------
@@ -143,15 +165,13 @@ In Portainer: **Stacks > Add stack**.
      - Optional. Defaults to ``https://josh-journal.online``. Must be the exact
        public HTTPS origin served by the tunnel.
    * - ``JOSH_CONTACT_EMAIL``
-     - Optional. Defaults to ``contact@josh-journal.online``.
-   * - ``JOSH_INTEREST_FORM_URL``
-     - Optional HTTPS link to the expression-of-interest form.
+     - Optional. Defaults to ``contact@josh-journal.online``. Shown on the
+       site and receives the form messages.
    * - ``JOSH_DOCS_URL``
-     - Optional. Set to ``https://docs.josh-journal.online`` once the
-       documentation is published (step 7). Until then the site links to the
-       ``docs/`` folder on GitHub.
-   * - ``SMTP_ADDRESS``, ``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD``
-     - Optional outbound email. Leave empty: the pre-launch site sends no email.
+     - Optional. Defaults to ``https://josh-journal.readthedocs.io/en/latest/``.
+   * - ``JOSH_MAIL_FROM``, ``SMTP_ADDRESS``, ``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD``
+     - Outbound email for the **Get involved** form (step 2). Leave empty to
+       hide the form.
 
 Portainer stack variables are visible to Portainer and Docker administrators;
 restrict administrative access accordingly.
@@ -166,8 +186,10 @@ starts only after ``app`` is healthy; the tunnel must then show as
 From outside the server:
 
 * ``https://josh-journal.online`` shows the journal-in-formation page with
-  submissions closed, styles load, and the **Get involved** links open an
-  email to the contact address.
+  submissions closed and styles load.
+* The **Get involved** form sends a test message that arrives, through
+  ``contact@josh-journal.online``, in the forwarding mailbox; replying goes to
+  the address entered in the form.
 * ``http://josh-journal.online`` redirects to HTTPS without a loop.
 * An unknown hostname routed to the app is rejected.
 * No port of the server is reachable: the stack publishes none.
@@ -175,23 +197,12 @@ From outside the server:
 If something fails, inspect the ``app`` and ``cloudflared`` logs in Portainer
 and the tunnel route in Cloudflare.
 
-7. Publish the documentation on GitHub Pages
---------------------------------------------
+7. Documentation
+----------------
 
-The workflow ``.github/workflows/docs.yml`` builds this documentation and
-publishes it with GitHub Pages.
-
-1. In ``josh-journal/josh``: **Settings > Pages > Build and deployment >
-   Source: GitHub Actions**.
-2. Run the **Documentation** workflow (Actions tab) or push a change to
-   ``docs/``.
-3. In Cloudflare DNS add ``CNAME docs → josh-journal.github.io`` with the
-   proxy **disabled** (grey cloud, DNS only) so GitHub can issue the
-   certificate.
-4. In **Settings > Pages**, set the custom domain to
-   ``docs.josh-journal.online`` and enable **Enforce HTTPS** once available.
-5. Set ``JOSH_DOCS_URL=https://docs.josh-journal.online`` in the Portainer
-   stack and redeploy.
+The documentation is built and published by Read the Docs from ``docs/`` at
+https://josh-journal.readthedocs.io/en/latest/ (see :doc:`publishing`). The
+site links to it by default; override with ``JOSH_DOCS_URL`` if it moves.
 
 Persistence, backups and updates
 --------------------------------

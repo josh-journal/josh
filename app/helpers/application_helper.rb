@@ -10,39 +10,20 @@ module ApplicationHelper
   INTEREST_ROLES = {
     "author" => {
       title: "Authors",
-      text: "You develop open hardware used in research and would consider taking part in a non-binding pilot.",
-      fields: ["Name", "Affiliation and country", "Research field", "Project repository (optional)",
-               "Short description of the hardware", "Would you consider a non-binding pilot? (yes/no/maybe)"]
+      text: "You develop open hardware used in research and would consider taking part in a non-binding pilot."
     },
     "reviewer" => {
       title: "Reviewers",
-      text: "You can assess open hardware designs, documentation, test evidence or their research use.",
-      fields: ["Name", "Affiliation and country", "ORCID (optional)", "Research disciplines",
-               "Technical competencies (e.g. electronics, mechanical, instrumentation, firmware)",
-               "Approximate availability"]
+      text: "You can assess open hardware designs, documentation, test evidence or their research use."
     },
     "editor" => {
       title: "Editors",
-      text: "You would like to help found the editorial team, shape the review process and handle submissions.",
-      fields: ["Name", "Affiliation and country", "ORCID (optional)", "Research disciplines and technical competencies",
-               "Editorial or reviewing experience", "Approximate availability (submissions per year)"]
+      text: "You would like to help found the editorial team, shape the review process and handle submissions."
     }
   }.freeze
 
   def contact_email
     Rails.application.settings[:contact_email].presence
-  end
-
-  # Only HTTPS form links are rendered.
-  def interest_form_url
-    url = Rails.application.settings[:interest_form_url].to_s
-    url if url.start_with?("https://")
-  end
-
-  def interest_mail_to(role, label, **options)
-    details = INTEREST_ROLES.fetch(role)
-    body = "Expression of interest (non-binding)\n\n" + details[:fields].map { |f| "#{f}: " }.join("\n")
-    mail_to contact_email, label, subject: "JOSH: interest as #{role}", body: body, **options
   end
 
   # Paper title with any supported LaTeX (e.g. "H$_3^+$") rendered as HTML

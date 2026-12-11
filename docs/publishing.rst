@@ -24,17 +24,15 @@ Open ``docs/_build/html/index.html`` in a browser. On Windows, activate the
 environment with ``.venv-docs\Scripts\activate`` instead. The environment
 and generated HTML are local artifacts, not files to commit.
 
-Publish on GitHub Pages
+Published documentation
 -----------------------
 
-The workflow ``.github/workflows/docs.yml`` builds the documentation with the
-same command on every push to ``main`` that changes ``docs/`` and publishes it
-with GitHub Pages; pull requests only build it. The one-time repository and
-DNS setup for ``docs.josh-journal.online`` is described in :doc:`portainer`.
-Once the site is live, set ``JOSH_DOCS_URL`` in the deployment so the
-application links to it; until then it links to the ``docs/`` folder on
-GitHub.
+The documentation is published by Read the Docs at
+https://josh-journal.readthedocs.io/en/latest/. The root ``.readthedocs.yaml``
+selects Python 3.12, installs ``docs/requirements.txt`` and treats Sphinx
+warnings as build failures. Read the Docs rebuilds the site when changes are
+pushed to the repository; check the build log after each documentation change.
 
-The root ``.readthedocs.yaml`` is kept so the project can also be imported
-into Read the Docs if preferred. The address ``josh.readthedocs.io`` belongs to
-another project.
+The application links to this address by default (``docs_url`` in
+``config/settings-production.yml``); set ``JOSH_DOCS_URL`` in the deployment
+to override it.

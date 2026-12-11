@@ -1,0 +1,13 @@
+New expression of interest received through <%= Rails.application.settings[:url] %>
+
+Name:   <%= @interest.name %>
+Email:  <%= @interest.email %>
+GitHub: <%= @interest.github.present? ? "https://github.com/#{@interest.github}" : "(not provided)" %>
+Role:   <%= @interest.role_label %>
+
+Notes:
+<%= @interest.notes.presence || "(none)" %>
+
+--
+Reply to this email to answer <%= @interest.name %> directly.
+The sender agreed to their details being sent to the JOSH founding team to be contacted about JOSH.

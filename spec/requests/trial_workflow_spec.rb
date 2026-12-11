@@ -18,7 +18,7 @@ RSpec.describe "Trial workflow", type: :request do
     get "/", headers: headers
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("TEST ENVIRONMENT")
-    expect(response.body).to include("Official submissions remain closed", "Draft documentation")
+    expect(response.body).to include("Official submissions remain closed", "Documentation")
     expect(response.body).not_to include("JOSH is under development. Editorial guidance is draft")
 
     get "/assets/josh-logo.png"

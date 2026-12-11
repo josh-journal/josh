@@ -21,30 +21,30 @@ describe HomeController, type: :controller do
       expect(response.body).to_not include('href="/papers/published"')
       expect(response.body).to include("Submissions are not open")
       expect(response.body).to include("JOSH is under development", "Editorial guidance is draft", "workflow is undergoing pilot testing")
-      expect(response.body).to have_link("Draft documentation", href: "https://github.com/#{Rails.application.settings['github']}/tree/main/docs")
+      expect(response.body).to have_link("Documentation", href: "https://github.com/#{Rails.application.settings['github']}/tree/main/docs")
       expect(response.body).to have_link("Questions and feedback", href: "https://github.com/#{Rails.application.settings['github']}/issues")
     end
 
-    it "offers role-specific contact links for prospective authors, reviewers and editors" do
+    it "states that JOSH is an independent initiative" do
+      get :index, format: :html
+      expect(response.body).to include("JOSH is an independent initiative")
+    end
+
+    it "links each role to the expression-of-interest form" do
       get :index, format: :html
 
       expect(response.body).to have_css("section#get-involved")
       %w[author reviewer editor].each do |role|
-        expect(response.body).to match(%r{mailto:contact@example.org\?[^"]*subject=JOSH%3A%20interest%20as%20#{role}})
+        expect(response.body).to have_link("I'm interested as #{role}", href: get_involved_path(role: role))
       end
-      expect(response.body).not_to have_link("Express your interest")
     end
 
-    it "links to an external interest form only when it uses HTTPS" do
+    it "uses the configured documentation URL" do
       allow(Rails.application.settings).to receive(:[]).and_call_original
-      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("https://forms.example.org/josh")
+      allow(Rails.application.settings).to receive(:[]).with(:docs_url).and_return("https://docs.example.org/")
 
       get :index, format: :html
-      expect(response.body).to have_link("Express your interest", href: "https://forms.example.org/josh")
-
-      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("javascript:alert(1)")
-      get :index, format: :html
-      expect(response.body).not_to have_link("Express your interest")
+      expect(response.body).to have_link("Documentation", href: "https://docs.example.org/")
     end
 
     it "hides the section when no contact channel is configured" do
