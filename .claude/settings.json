@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"^[=~\\\\-^]\\\\{4,\\\\}\" -B1 docs/portainer.rst)",
+      "Bash(grep -v \"^--$\")",
+      "Bash(grep -v \"[=~^-]\\\\{4,\\\\}$\")",
+      "Bash(grep -v \"^\\\\--$\\\\|[-=~^]$\")"
+    ],
+    "additionalDirectories": [
+      "/Users/telmomm/Desktop/buffy"
+    ]
+  }
+}

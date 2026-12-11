@@ -19,6 +19,8 @@ Editorial direction for consultation: include hardware metapapers relevant to re
 
 On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 750–3,000 words for hardware, datasets and protocols; 1,500–5,000 for reviews. Editorial and host approval and a working confidential channel remain pending. Isolated upstream tests passed for four Buffy responders and compiled synthetic examples from all four templates to PDF and JATS, but did not validate JOSH integration or publication metadata. See [testing](./docs/testing.rst) for the limits, including upstream JOSS branding and the single-reviewer start check.
 
+The remaining platform work (Buffy, Inara, review and papers repositories, identifiers and operations) is planned in [docs/deployment_plan.md](./docs/deployment_plan.md).
+
 ## Stage P0 — Upstream audit
 - [x] Read current JOSS installation and deployment documentation.
 - [x] Inspect repository licence, branches, release tags and dependencies.

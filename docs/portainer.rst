@@ -12,6 +12,8 @@ the only way in is an outbound Cloudflare Tunnel.
    Portainer stack "josh"                                        │
    ├── cloudflared      (frontend network) ◄──────────────────────┘
    ├── app              Rails website (frontend + backend networks)
+   ├── buffy            editorial bot, webhooks (frontend + backend)
+   ├── buffy-worker     editorial bot, background jobs (frontend + backend)
    ├── db               PostgreSQL 17           ┐
    ├── db-backup        daily pg_dump rotation  │ backend network,
    ├── redis            Redis 7                 │ internal: no Internet
@@ -188,6 +190,49 @@ The documentation is published from ``docs/`` at
 https://josh-journal.github.io/josh/ (see :doc:`publishing`). The site links
 to it by default; override with ``JOSH_DOCS_URL`` if it moves.
 
+8. Editorial bot (Buffy)
+------------------------
+
+``buffy`` and ``buffy-worker`` run the editorial bot ``@josh-editorialbot``
+from the image ``ghcr.io/josh-journal/buffy:main``, built by the
+`josh-journal/buffy <https://github.com/josh-journal/buffy>`_ fork, which
+contains the JOSH configuration (``config/settings-production.yml``). The bot
+listens to ``josh-reviews`` and reads its message templates from
+``.buffy/templates`` there. The commands are listed in the
+`pilot workflow <https://github.com/josh-journal/josh-reviews/blob/main/PILOT_WORKFLOW.md>`_.
+
+1. **Image.** In ``josh-journal/buffy`` enable Actions (forks start with them
+   disabled) and run the **Image** workflow. Then, under the organization's
+   **Packages**, set ``buffy`` to **Public** so the server can pull it without
+   credentials.
+2. **Token.** Signed in as ``josh-editorialbot``, create a fine-grained token:
+   resource owner ``josh-journal``; repositories ``josh-reviews`` and
+   ``josh-papers``; repository permissions **Issues: Read and write**,
+   **Actions: Read and write** (dispatching the draft-paper workflow),
+   **Contents: Read-only**; organization permission **Members: Read-only**
+   (checking the ``editorial-board`` team). An organization owner approves it
+   under *Settings > Personal access tokens > Pending requests*.
+3. **Stack variables.** Add ``BUFFY_GH_ACCESS_TOKEN`` (the token) and
+   ``BUFFY_GH_SECRET_TOKEN`` (``openssl rand -hex 32``) and update the stack
+   with **Re-pull image**. Both containers must be running and ``buffy``
+   healthy.
+4. **Tunnel route.** In the tunnel, add a public hostname ``bot`` on
+   ``josh-journal.online`` with service ``HTTP`` and URL ``buffy:3000``. If no
+   DNS record appears, create a proxied ``CNAME bot`` pointing to
+   ``<tunnel-id>.cfargotunnel.com``. Check
+   ``https://bot.josh-journal.online/status``.
+5. **Webhook.** In ``josh-reviews`` *Settings > Webhooks > Add webhook*:
+   payload URL ``https://bot.josh-journal.online/dispatch``, content type
+   ``application/json``, the secret ``BUFFY_GH_SECRET_TOKEN``, and the
+   individual events **Issues** and **Issue comments**. The first ping
+   delivery is answered with an error because Buffy only accepts issue
+   events; that is expected.
+6. **Verify.** Comment ``@josh-editorialbot help`` in a review issue: the bot
+   replies with the list of commands.
+
+Configuration changes are made in the fork: a push to ``main`` publishes a new
+image, which is applied by updating the stack with **Re-pull image**.
+
 Persistence, backups and updates
 --------------------------------
 
@@ -216,14 +261,9 @@ Next phases
 
 The full editorial workflow, modelled on JOSS, adds these pieces:
 
-* **GitHub**: ``josh-journal/josh-reviews`` (public pre-review and review
-  issues), ``josh-journal/josh-papers`` (compiled papers, published with
-  GitHub Pages), a dedicated bot account and an editors team.
-* **Buffy** (editorial bot): a ``josh-journal/buffy`` fork with JOSH
-  configuration, added to this stack as a web service and a Sidekiq worker
-  sharing Redis. GitHub webhooks reach it through a second tunnel route (for
-  example ``bot.josh-journal.online``), still without opening ports.
-* **Inara** (manuscript compilation): runs in GitHub Actions in
-  ``josh-papers``, not on the server. It needs a JOSH template; the upstream
-  image only supports JOSS, JOSE and ReScience C branding.
+* **Done for the pilot**: ``josh-reviews``, ``josh-papers`` (draft PDFs),
+  the JOSH Inara image, the bot account and Buffy (section 8).
+* **Website integration**: submissions through the website, the JOSS-style
+  start-review and accept flows (Buffy calling the website API) and papers
+  published with GitHub Pages.
 * **ORCID** login, outbound email and, later, a DOI provider.

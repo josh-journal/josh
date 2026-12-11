@@ -11,3 +11,5 @@ storage
 vendor/bundle
 node_modules
 docs/_build
+private
+PROVISIONAL.md

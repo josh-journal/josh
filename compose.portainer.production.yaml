@@ -119,6 +119,48 @@ services:
       timeout: 5s
       retries: 30
 
+  # Editorial bot (Buffy, JOSH fork). Receives GitHub webhooks from
+  # josh-journal/josh-reviews at https://bot.josh-journal.online/dispatch
+  # (Cloudflare Tunnel route to http://buffy:3000). Its JOSH configuration is
+  # built into the image: see https://github.com/josh-journal/buffy.
+  buffy:
+    image: ${BUFFY_IMAGE:-ghcr.io/josh-journal/buffy:main}
+    restart: unless-stopped
+    init: true
+    command: ["bundle", "exec", "puma", "-C", "./puma-config.rb"]
+    environment: &buffy-environment
+      RACK_ENV: production
+      BUFFY_BOT_GH_USER: ${BUFFY_BOT_GH_USER:-josh-editorialbot}
+      BUFFY_GH_ACCESS_TOKEN: ${BUFFY_GH_ACCESS_TOKEN:?Set BUFFY_GH_ACCESS_TOKEN}
+      BUFFY_GH_SECRET_TOKEN: ${BUFFY_GH_SECRET_TOKEN:?Set BUFFY_GH_SECRET_TOKEN}
+      REDIS_URL: redis://redis:6379/2
+      WEB_CONCURRENCY: "1"
+    # frontend: reachable by cloudflared and able to call the GitHub API;
+    # backend: Redis.
+    networks: [frontend, backend]
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit(Net::HTTP.get_response(URI('http://127.0.0.1:3000/status')).code == '200' ? 0 : 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Background jobs of the bot (GitHub API calls, reference checks).
+  buffy-worker:
+    image: ${BUFFY_IMAGE:-ghcr.io/josh-journal/buffy:main}
+    restart: unless-stopped
+    init: true
+    command: ["bundle", "exec", "sidekiq", "-t", "45", "-r", "./app/lib/workers.rb"]
+    environment: *buffy-environment
+    networks: [frontend, backend]
+    stop_grace_period: 60s
+    depends_on:
+      redis:
+        condition: service_healthy
+
   cloudflared:
     image: cloudflare/cloudflared:2026.12.0
     restart: unless-stopped

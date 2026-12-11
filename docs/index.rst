@@ -70,6 +70,7 @@ The application source code is available in the `JOSH GitHub repository <https:/
    getting-started
    testing
    portainer
+   deployment_plan
    architecture
    operations
    publishing
