@@ -2,11 +2,11 @@
   <div class="hero">
     <div class="hero-content col-lg-7">
       <h1>Journal of Open Source Hardware (JOSH)</h1>
-      <p class="lead">An independent initiative for research in open-source hardware, across disciplines. The journal and review workflow are being prepared.</p>
+      <p class="lead">A journal in formation for peer-reviewed open-source hardware used in research, across disciplines. We are building the editorial team, the review process and the publishing workflow.</p>
       <% if JoshTrial.enabled? %>
         <p>Test submissions are enabled in this environment. Official submissions remain closed.</p>
       <% elsif !Rails.application.settings[:submissions_open] %>
-        <p>Submissions are not open.</p>
+        <p>Submissions are not open yet.</p>
       <% else %>
         <p>Submissions are open.</p>
       <% end %>
@@ -15,9 +15,40 @@
         <% if Rails.application.settings[:submissions_open] %>
           <%= link_to "Submit for review", new_paper_path, class: "btn" %>
         <% end %>
+        <% if contact_email || interest_form_url %>
+          <%= link_to "Get involved", "#get-involved", class: "btn" %>
+        <% end %>
         <%= link_to "Draft documentation", documentation_url, class: "btn", target: "_blank", rel: "noopener" %>
         <%= link_to "Questions and feedback", "https://github.com/#{Rails.application.settings['github']}/issues", class: "btn", target: "_blank", rel: "noopener" %>
       </div>
     </div>
   </div>
+
+  <% if contact_email || interest_form_url %>
+    <section id="get-involved" class="get-involved" aria-labelledby="get-involved-heading">
+      <h2 id="get-involved-heading">Get involved</h2>
+      <p>JOSH is being founded by its community. We are looking for researchers and engineers who would like to take part as authors, reviewers or editors.</p>
+      <% if interest_form_url %>
+        <p><%= link_to "Express your interest", interest_form_url, class: "btn interest-form", target: "_blank", rel: "noopener" %></p>
+      <% end %>
+      <div class="row">
+        <% ApplicationHelper::INTEREST_ROLES.each do |role, details| %>
+          <div class="col-md-4 get-involved-role">
+            <h3><%= details[:title] %></h3>
+            <p><%= details[:text] %></p>
+            <% if contact_email %>
+              <%= interest_mail_to role, "Email us as #{details[:title].downcase.singularize}", class: "btn" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <p class="get-involved-note">
+        Expressions of interest are non-binding and are not submissions. Your details are used only to contact you about JOSH and are not published.
+        Please do not post personal information in public GitHub issues.
+        <% if contact_email %>
+          General enquiries: <%= mail_to contact_email %>.
+        <% end %>
+      </p>
+    </section>
+  <% end %>
 </div>

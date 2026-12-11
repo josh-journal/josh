@@ -1051,3 +1051,42 @@ table.sortable th:not(.sorttable_sorted):not(.sorttable_sorted_reverse):not(.sor
         top: 0.5rem;
     }
 }
+
+.get-involved {
+  margin: 1em 0 3em 0;
+  padding-top: 2em;
+  border-top: 1px solid #e5e5e5;
+
+  h2 {
+    font-weight: 300;
+    font-size: 1.6em;
+    margin-bottom: .75em;
+  }
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+
+  .get-involved-role {
+    margin-bottom: 1.5em;
+  }
+
+  .btn {
+    background-color: #2E294E;
+    color: #fff;
+    font-weight: bold;
+    padding: .75em 1.5em;
+
+    &:hover,
+    &:focus {
+      background-color: #4D4482;
+      color: #fff;
+    }
+  }
+
+  .get-involved-note {
+    color: #555;
+    font-size: .9em;
+  }
+}

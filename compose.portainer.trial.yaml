@@ -2,7 +2,9 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile.portainer
+      dockerfile: Dockerfile
+      target: production
+    image: josh-app:trial
     restart: unless-stopped
     environment:
       RAILS_ENV: production

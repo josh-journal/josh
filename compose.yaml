@@ -1,6 +1,8 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      target: base
     command: >-
       bash -lc "bin/rails db:prepare &&
       bin/rails runner 'Paper.reindex unless Paper.search_index.exists?' &&

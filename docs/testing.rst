@@ -108,10 +108,12 @@ publication service.
 Preparing a restricted web staging service
 -------------------------------------------
 
-``Dockerfile.staging`` is a candidate Render Docker web service image; it
-precompiles assets, migrates the database, initializes the search index if
-needed and listens on ``PORT``. It refuses to start without a trial mode. No
-Render deployment has been made. Before deploying, provision isolated
+The repository's single ``Dockerfile`` (default ``production`` target) can
+serve as a hosted staging image: it precompiles assets and its start script
+validates secrets, prepares the database, initializes the search index if
+needed and listens on ``PORT`` (default 3000). For staging, always set
+``JOSH_TRIAL_MODE``; the image itself does not enforce it. No hosted staging
+deployment has been made. Before deploying, provision isolated
 PostgreSQL, Redis and Elasticsearch services and verify network access, TLS,
 backups and provider compatibility. Do not expose local Compose services to the
 internet or point staging at production resources. Search indexes and trial
@@ -133,8 +135,8 @@ In the service's secret manager configure:
 * For integrated mode, additionally configure the Sandbox and test GitHub
   variables listed above.
 
-Set the Dockerfile path to ``Dockerfile.staging``. The image expects the
-database to exist already. The app enforces HTTPS and protects assets and
+Set the Dockerfile path to ``Dockerfile``. The database server must already
+exist; the start script creates or migrates the schema. The app enforces HTTPS and protects assets and
 pages with HTTP Basic; any hosting health check must support that protection
 or use an appropriate network-level check. After deployment, verify access
 control, redirects, assets, migration, search and backups before sharing it.

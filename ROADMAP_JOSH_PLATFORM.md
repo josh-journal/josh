@@ -13,7 +13,7 @@ The upstream audit and tested baseline are recorded in [UPSTREAM.md](./UPSTREAM.
 
 Latest recorded local validation: normal-mode suite passed 610 examples with three trial-mode examples skipped; the simulated and Sandbox redirect examples were run separately. The reorganized documentation and consultation drafts built locally with pinned dependencies, Python 3.11 and warnings treated as errors; the documented Python 3.12 Read the Docs build is not yet verified. No hosted deployment or real ORCID/GitHub integration was tested.
 
-Decisions recorded: use a hybrid hardware metadata model (minimum fields in the form, detailed evidence in the paper/repository) and evaluate Heroku as the hosting target. The foundation-pack charter and policies are consultation drafts, not approved policy. Still needed: production domain/contact details, review/papers repository names, exact hardware criteria and terminology, and deployment credentials. Do not configure production ORCID, webhooks, or credentials until those are settled.
+Decisions recorded: use a hybrid hardware metadata model (minimum fields in the form, detailed evidence in the paper/repository). Hosting (updated 2026-12-11): self-hosted single Portainer stack exposed through a Cloudflare Tunnel on the domain `josh-journal.online`, with documentation on GitHub Pages; Heroku and Render are no longer pursued. The foundation-pack charter and policies are consultation drafts, not approved policy. Still needed: production domain/contact details, review/papers repository names, exact hardware criteria and terminology, and deployment credentials. Do not configure production ORCID, webhooks, or credentials until those are settled.
 
 Editorial direction for consultation: include hardware metapapers relevant to research in any discipline, hardware-focused datasets or protocols that demonstrate a substantial improvement to identifiable open hardware or establish its limits of use, and critical reviews of open hardware; ordinary datasets generated with hardware are not sufficient. Actual research use or convincing validation may demonstrate relevance. Designs not yet physically built may be considered with credible evidence and appropriately limited claims. Propose at least six months of public availability for hardware, dataset and protocol repositories, with relevant activity evidenced by means suited to hardware development, not commit counts alone; critical reviews are exempt from this age requirement. Use the OSHWA definition as a reference without requiring certification. The [scope](./docs/scope.md), [review framework](./docs/review_criteria.md), [editor profiles](./docs/editing.md), [draft manuscript templates](./docs/submitting.md#draft-manuscript-templates) and [conflict policy](./docs/COI.md) require consultation, pilot testing and editorial approval; they do not authorize submissions or technical implementation.
 
@@ -37,7 +37,7 @@ On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 
 - [x] State that JOSH is independent of Open Journals; preserve the upstream license, notices, history, and technical test fixtures.
 - [x] Disable submissions in development/production and leave the DOI prefix and review repository unconfigured until prerequisites are approved.
 - [x] Configure journal title and GitHub links — the title and application link now point to JOSH.
-- [!] Set production URL and public contact addresses — the domain and contact details have not been supplied.
+- [~] Set production URL and public contact addresses — domain `josh-journal.online` acquired; site URL and `contact@josh-journal.online` configured as defaults. Cloudflare DNS, Email Routing and tunnel setup pending.
 - [!] Configure GitHub organization, editor team and reviews repository — public org `josh-journal` and repos `josh`/`josh-governance` exist; editor team ID and review/papers repositories are not confirmed. GitHub issues were enabled on 2026-12-10; the fork has no homepage URL.
 - [!] Configure ORCID production-site settings only when production URL is settled.
 
@@ -46,7 +46,7 @@ On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 
 ## Stage P2 — Local integration
 - [x] Configure PostgreSQL, Redis and search service for local use — Docker Compose starts PostgreSQL 13, Redis 7, Elasticsearch 9 and the Rails app for local development; this is not staging/production configuration.
 - [x] Prepare Sphinx documentation and Read the Docs configuration; publication requires importing the repository in a Read the Docs account.
-- [!] Publish documentation at a verified JOSH Read the Docs URL and update the application link — `josh.readthedocs.io` belongs to another project.
+- [~] Publish documentation — GitHub Pages workflow added for `docs.josh-journal.online`; repository Pages setting, DNS record and `JOSH_DOCS_URL` pending.
 - [~] Provide a restricted local trial and prepare a staging image — simulated author submission, pre-review and review issue creation are covered by tests. ORCID Sandbox redirect is tested without real credentials; real sandbox and GitHub integrations, staging hosting and the full bot lifecycle remain unverified. See [testing.rst](./docs/testing.rst).
 - [~] Configure background scheduler/jobs — inherited tasks and risks documented; external email, branch cleanup and Portico tasks are blocked in trial mode. A production scheduler and duplicate/missed-run handling remain undecided.
 - [!] Connect test GitHub organization and webhook — requires a JOSH test organization/repository and credentials.
@@ -70,8 +70,8 @@ On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 
 **Acceptance:** not met; proposed metadata and evidence labels need editorial approval, a checklist, and pilot validation before web implementation.
 
 ## Stage P4 — Production readiness
-- [~] Select host based on cost, maintainability and supported deployment — user selected Heroku for evaluation; validate suitability and pricing before production.
-- [~] Prepare restricted Render staging — image and configuration guidance prepared; production-mode boot, migrations, HTTPS redirect, host validation and access protection were checked locally against isolated services. No Render service has been deployed; hosted services and security review are still required. Production hosting is not selected.
+- [x] Select host — self-hosted Portainer stack behind a Cloudflare Tunnel (no inbound ports); see [docs/portainer.rst](./docs/portainer.rst).
+- [~] Deploy the public pre-launch site — single `Dockerfile` (non-root runtime) and production stack with daily PostgreSQL dumps prepared; first deployment and external verification pending. A protected simulated trial stack is also available.
 - [ ] Separate staging/production and secrets.
 - [~] Configure TLS, backups and restore test — production-mode HTTPS redirect tested locally; a disposable PostgreSQL schema and marker were backed up and restored locally. Real hosted TLS, backup retention and recovery tests remain outstanding; see [operations.rst](./docs/operations.rst).
 - [ ] Configure monitoring, logs and alerts.

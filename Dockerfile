@@ -1,5 +1,11 @@
+# Single image definition for JOSH.
+#
+# - target "base": Ruby, gems and source. Used by the local development
+#   Compose file, which mounts the checkout over /app.
+# - target "production" (default): precompiled assets and the validated
+#   startup script. Used by the Portainer stacks and any hosted staging.
 
-FROM ruby:3.4.12-trixie
+FROM ruby:3.4.12-trixie AS base
 
 WORKDIR /app
 
@@ -10,8 +16,20 @@ RUN gem install bundler -v 4.0.6 --no-document \
 
 COPY . .
 
-# Configuración de producción
-ENV RAILS_ENV=production
+FROM base AS production
 
-# Preparar la base de datos e iniciar el servidor Rails
-CMD ["sh", "-c", "bin/rails db:prepare && exec bin/rails server -b 0.0.0.0 -p ${PORT:-10000}"]
+ENV RAILS_ENV=production \
+    RAILS_SERVE_STATIC_FILES=true
+
+RUN SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
+
+# Run as an unprivileged user; only runtime-writable paths belong to it.
+RUN groupadd --system --gid 1000 josh \
+    && useradd --system --uid 1000 --gid josh --home /app --shell /usr/sbin/nologin josh \
+    && mkdir -p tmp log storage \
+    && chown -R josh:josh tmp log storage
+USER josh
+
+EXPOSE 3000
+
+CMD ["bash", "bin/docker-start"]

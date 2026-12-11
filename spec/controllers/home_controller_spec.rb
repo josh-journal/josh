@@ -25,6 +25,36 @@ describe HomeController, type: :controller do
       expect(response.body).to have_link("Questions and feedback", href: "https://github.com/#{Rails.application.settings['github']}/issues")
     end
 
+    it "offers role-specific contact links for prospective authors, reviewers and editors" do
+      get :index, format: :html
+
+      expect(response.body).to have_css("section#get-involved")
+      %w[author reviewer editor].each do |role|
+        expect(response.body).to match(%r{mailto:contact@example.org\?[^"]*subject=JOSH%3A%20interest%20as%20#{role}})
+      end
+      expect(response.body).not_to have_link("Express your interest")
+    end
+
+    it "links to an external interest form only when it uses HTTPS" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("https://forms.example.org/josh")
+
+      get :index, format: :html
+      expect(response.body).to have_link("Express your interest", href: "https://forms.example.org/josh")
+
+      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("javascript:alert(1)")
+      get :index, format: :html
+      expect(response.body).not_to have_link("Express your interest")
+    end
+
+    it "hides the section when no contact channel is configured" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:contact_email).and_return("")
+
+      get :index, format: :html
+      expect(response.body).not_to have_css("section#get-involved")
+    end
+
     it "does not show the closed-journal banner when submissions are open" do
       allow(Rails.application.settings).to receive(:[]).and_call_original
       allow(Rails.application.settings).to receive(:[]).with(:submissions_open).and_return(true)

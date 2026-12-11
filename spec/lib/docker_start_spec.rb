@@ -1,8 +1,8 @@
 require "spec_helper"
 require "open3"
 
-RSpec.describe "Portainer startup validation" do
-  let(:script) { File.expand_path("../../bin/portainer-start", __dir__) }
+RSpec.describe "Docker startup validation" do
+  let(:script) { File.expand_path("../../bin/docker-start", __dir__) }
   let(:environment) do
     {
       "POSTGRES_PASSWORD" => "a" * 32,

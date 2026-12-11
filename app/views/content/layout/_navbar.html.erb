@@ -21,6 +21,10 @@
       <% end %>
       <%= active_link_to "About", about_path, class: "nav-item nav-link" %>
       <%= link_to "Documentation", documentation_url, target: "_blank", rel: "noopener", class: "nav-item nav-link" %>
+      <% if Rails.application.settings[:contact_email].present? || Rails.application.settings[:interest_form_url].to_s.start_with?("https://") %>
+        <%= link_to "Get involved", "#{root_path}#get-involved", class: "nav-item nav-link" %>
+      <% end %>
+
       <% if Rails.application.settings[:submissions_open] %>
         <%= active_link_to "Papers", published_papers_path, class: "nav-item nav-link" %>
         <%= active_link_to "Submit", new_paper_path, class: "nav-item nav-link" %>

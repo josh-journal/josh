@@ -29,6 +29,10 @@ module Josh
     attr_accessor :settings
     self.settings = YAML.load_file(Rails.root.join("config/settings-#{Rails.env}.yml")).with_indifferent_access
     self.settings[:url] = ENV["JOSH_SITE_URL"] if ENV["JOSH_SITE_URL"].present?
+    # Public contact channels and documentation location, set per deployment.
+    self.settings[:contact_email] = ENV["JOSH_CONTACT_EMAIL"] if ENV["JOSH_CONTACT_EMAIL"].present?
+    self.settings[:interest_form_url] = ENV["JOSH_INTEREST_FORM_URL"] if ENV["JOSH_INTEREST_FORM_URL"].present?
+    self.settings[:docs_url] = ENV["JOSH_DOCS_URL"] if ENV["JOSH_DOCS_URL"].present?
     config.hosts << URI.parse(ENV.fetch("JOSH_SITE_URL")).host if Rails.env.production? && ENV["JOSH_SITE_URL"].present?
 
     JoshTrial.validate!

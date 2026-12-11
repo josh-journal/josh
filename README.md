@@ -20,9 +20,11 @@ To use another port, run `JOSH_PORT=3002 docker compose up --build` and open <ht
 
 This Compose setup is for local development only: its database password and unsecured Elasticsearch are not suitable for deployment. It does not configure editorial integrations or send development emails.
 
-### Portainer and Cloudflare Tunnel
+### Deployment (Portainer and Cloudflare Tunnel)
 
-Separate Git-based Portainer stacks are provided for a protected simulated trial and a public pre-launch website with submissions closed. Each includes its own database, Redis, search service and Cloudflare Tunnel connector. See [the Portainer guide](docs/portainer.rst) for prerequisites, configuration, security and operational limitations. They do not constitute an operational publishing workflow.
+The public pre-launch website runs as a single Portainer stack, `compose.portainer.production.yaml`: Rails, PostgreSQL, daily database backups, Redis, Elasticsearch and a Cloudflare Tunnel connector for `josh-journal.online`. No host port is opened. All images are built from the single multi-stage `Dockerfile`. The documentation is published on GitHub Pages by `.github/workflows/docs.yml`. See [the deployment guide](docs/portainer.rst) for DNS, tunnel, contact email, secrets and verification steps.
+
+A password-protected simulated trial stack (`compose.portainer.trial.yaml`) is also available. Neither stack is an operational publishing workflow: Buffy, Inara, ORCID and DOI services are later phases.
 
 ### Try the editorial workflow
 

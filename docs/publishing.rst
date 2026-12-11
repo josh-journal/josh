@@ -24,29 +24,17 @@ Open ``docs/_build/html/index.html`` in a browser. On Windows, activate the
 environment with ``.venv-docs\Scripts\activate`` instead. The environment
 and generated HTML are local artifacts, not files to commit.
 
-Publish on Read the Docs
-------------------------
+Publish on GitHub Pages
+-----------------------
 
-After committing and pushing these files to the JOSH repository:
+The workflow ``.github/workflows/docs.yml`` builds the documentation with the
+same command on every push to ``main`` that changes ``docs/`` and publishes it
+with GitHub Pages; pull requests only build it. The one-time repository and
+DNS setup for ``docs.josh-journal.online`` is described in :doc:`portainer`.
+Once the site is live, set ``JOSH_DOCS_URL`` in the deployment so the
+application links to it; until then it links to the ``docs/`` folder on
+GitHub.
 
-1. Sign in to `Read the Docs <https://readthedocs.org/>`_ and connect the
-   GitHub account or organization with access to the repository.
-2. Import ``josh-journal/josh`` as a project and select the intended default
-   branch and project name. Availability of a particular documentation URL is
-   not guaranteed until the project is created.
-3. Trigger a build and inspect its log. The root ``.readthedocs.yaml`` selects
-   Python 3.12, installs ``docs/requirements.txt``, and treats Sphinx warnings
-   as build failures.
-4. Verify the published site and the automatic builds or webhook configured by
-   Read the Docs for subsequent changes.
-
-Publishing requires account access and has not been performed by adding these
-files. See the `Read the Docs import guide
-<https://docs.readthedocs.com/platform/stable/tutorial/>`_ for current
-account and import steps.
-
-The application currently links to the repository's ``docs/`` directory.
-The address ``josh.readthedocs.io`` belongs to another project, not this
-journal. Once JOSH's documentation has been published at a verified address,
-update ``documentation_url`` in ``app/helpers/application_helper.rb`` and
-redeploy the application. Do not assume the requested project name is available.
+The root ``.readthedocs.yaml`` is kept so the project can also be imported
+into Read the Docs if preferred. The address ``josh.readthedocs.io`` belongs to
+another project.

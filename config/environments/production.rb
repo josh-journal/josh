@@ -96,15 +96,22 @@ Rails.application.configure do
 
   config.action_mailer.default_url_options = { :host => ENV.fetch("JOSH_SITE_URL", "https://example.invalid") }
 
-  config.action_mailer.smtp_settings = {
-    user_name: 'apikey',
-    password: ENV["SENDGRID_API"],
-    address: 'smtp.sendgrid.net',
-    domain: 'briefideas.org',
-    port: 587,
-    authentication: :plain,
-    enable_starttls_auto: true
-  }
+  # Outbound email is configured only through the environment. Without
+  # SMTP_ADDRESS no email is delivered (the public pre-launch site sends none).
+  if ENV["SMTP_ADDRESS"].present?
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: ENV.fetch("SMTP_ADDRESS"),
+      port: ENV.fetch("SMTP_PORT", "587").to_i,
+      domain: ENV.fetch("SMTP_DOMAIN") { URI.parse(ENV.fetch("JOSH_SITE_URL", "https://example.invalid")).host },
+      user_name: ENV["SMTP_USERNAME"],
+      password: ENV["SMTP_PASSWORD"],
+      authentication: :plain,
+      enable_starttls_auto: true
+    }
+  else
+    config.action_mailer.perform_deliveries = false
+  end
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [

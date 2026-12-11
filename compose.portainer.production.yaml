@@ -1,8 +1,18 @@
+# JOSH public pre-launch website (official submissions closed).
+#
+# Deploy as ONE Portainer stack named "josh" (Stacks > Add stack > Repository,
+# compose path: compose.portainer.production.yaml). Every service below runs
+# as a container of that stack, on private networks. No host port is
+# published: the site is reachable only through the Cloudflare Tunnel.
+# See docs/portainer.rst.
+
 services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile.portainer
+      dockerfile: Dockerfile
+      target: production
+    image: josh-app:production
     restart: unless-stopped
     environment:
       RAILS_ENV: production
@@ -11,7 +21,15 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
       DATABASE_URL: postgresql://josh:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/josh
       JOSH_TRIAL_MODE: "off"
-      JOSH_SITE_URL: ${JOSH_SITE_URL:?Set JOSH_SITE_URL}
+      JOSH_SITE_URL: ${JOSH_SITE_URL:-https://josh-journal.online}
+      JOSH_CONTACT_EMAIL: ${JOSH_CONTACT_EMAIL:-contact@josh-journal.online}
+      JOSH_INTEREST_FORM_URL: ${JOSH_INTEREST_FORM_URL:-}
+      JOSH_DOCS_URL: ${JOSH_DOCS_URL:-}
+      # Optional outbound email; leave SMTP_ADDRESS empty to send none.
+      SMTP_ADDRESS: ${SMTP_ADDRESS:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       REDIS_URL: redis://redis:6379/1
       ELASTICSEARCH_URL: http://elasticsearch:9200
     volumes:
@@ -31,7 +49,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 5
-      start_period: 60s
+      start_period: 90s
 
   db:
     image: postgres:17
@@ -48,6 +66,28 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+  # Daily PostgreSQL dumps with rotation, kept in the josh backups volume.
+  # They live on the same host: copy them off the server regularly.
+  db-backup:
+    image: prodrigestivill/postgres-backup-local:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: josh
+      POSTGRES_USER: josh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_EXTRA_OPTS: "-Z6 --no-owner"
+      SCHEDULE: "@daily"
+      BACKUP_KEEP_DAYS: "7"
+      BACKUP_KEEP_WEEKS: "4"
+      BACKUP_KEEP_MONTHS: "6"
+    volumes:
+      - db_backups:/backups
+    networks: [backend]
+    depends_on:
+      db:
+        condition: service_healthy
 
   redis:
     image: redis:7-alpine
@@ -99,3 +139,4 @@ volumes:
   redis_data:
   elasticsearch_data:
   app_storage:
+  db_backups:
