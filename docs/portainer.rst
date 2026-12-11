@@ -17,12 +17,12 @@ the only way in is an outbound Cloudflare Tunnel.
    ├── redis            Redis 7                 │ internal: no Internet
    └── elasticsearch    search index            ┘
 
-   Read the Docs ── josh-journal.readthedocs.io (Sphinx documentation)
+   GitHub Pages ── josh-journal.github.io/josh (Sphinx documentation)
 
 The production stack is the **public pre-launch website**: it presents JOSH as
 a journal in formation, keeps official submissions closed and offers contact
-a **Get involved** form for prospective authors, reviewers and editors, which
-is sent by email to the contact address. It does not include the editorial bot
+**Get involved** links to an external form for prospective authors, reviewers
+and editors. It does not include the editorial bot
 (Buffy), manuscript compilation (Inara) or a DOI provider; these are added in
 later phases (see `Next phases`_).
 
@@ -72,26 +72,10 @@ mailbox.
 Get involved form
 ~~~~~~~~~~~~~~~~~
 
-The **Get involved** page (``/get-involved``) asks for name, email, optional
-GitHub username, role (author, reviewer, editor or several), optional notes and
-consent. Each message is sent to ``JOSH_CONTACT_EMAIL`` with the sender as
-*Reply-To*; nothing is stored in the database. A hidden honeypot field and a
-limit of five messages per client every ten minutes (using Cloudflare's
-``CF-Connecting-IP``) reduce spam.
-
-The form needs an outbound SMTP service, configured with ``SMTP_ADDRESS``,
-``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD`` and the sender address
-``JOSH_MAIL_FROM``. Without them the form is hidden and the site only shows the
-contact address. Two options:
-
-* **Gmail** (quickest): enable 2-Step Verification on the Google account,
-  create an *app password*, and set ``SMTP_ADDRESS=smtp.gmail.com``,
-  ``SMTP_PORT=587``, ``SMTP_USERNAME`` and ``JOSH_MAIL_FROM`` to the Gmail
-  address and ``SMTP_PASSWORD`` to the app password. Messages come from that
-  Gmail address.
-* **A transactional email service** (for example Brevo, Resend or Mailjet):
-  authenticate the domain with the DNS records the service provides (in
-  Cloudflare, DNS only) and send from ``no-reply@josh-journal.online``.
+The **Get involved** buttons on the home page open an external Google Form
+(``interest_form_url`` in ``config/settings-production.yml``; override with
+``JOSH_INTEREST_FORM_URL``). Responses are stored in Google Forms, not in the
+application, and the site sends no email. Only HTTPS links are rendered.
 
 3. Create the tunnel
 --------------------
@@ -168,10 +152,11 @@ In Portainer: **Stacks > Add stack**.
      - Optional. Defaults to ``contact@josh-journal.online``. Shown on the
        site and receives the form messages.
    * - ``JOSH_DOCS_URL``
-     - Optional. Defaults to ``https://josh-journal.readthedocs.io/en/latest/``.
-   * - ``JOSH_MAIL_FROM``, ``SMTP_ADDRESS``, ``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD``
-     - Outbound email for the **Get involved** form (step 2). Leave empty to
-       hide the form.
+     - Optional. Defaults to ``https://josh-journal.github.io/josh/``.
+   * - ``JOSH_INTEREST_FORM_URL``
+     - Optional HTTPS link overriding the default Google Form.
+   * - ``SMTP_ADDRESS``, ``SMTP_PORT``, ``SMTP_USERNAME``, ``SMTP_PASSWORD``
+     - Optional outbound email. Leave empty: the pre-launch site sends none.
 
 Portainer stack variables are visible to Portainer and Docker administrators;
 restrict administrative access accordingly.
@@ -187,9 +172,8 @@ From outside the server:
 
 * ``https://josh-journal.online`` shows the journal-in-formation page with
   submissions closed and styles load.
-* The **Get involved** form sends a test message that arrives, through
-  ``contact@josh-journal.online``, in the forwarding mailbox; replying goes to
-  the address entered in the form.
+* The **Get involved** buttons open the Google Form, and a message sent to
+  ``contact@josh-journal.online`` arrives in the forwarding mailbox.
 * ``http://josh-journal.online`` redirects to HTTPS without a loop.
 * An unknown hostname routed to the app is rejected.
 * No port of the server is reachable: the stack publishes none.
@@ -200,9 +184,9 @@ and the tunnel route in Cloudflare.
 7. Documentation
 ----------------
 
-The documentation is built and published by Read the Docs from ``docs/`` at
-https://josh-journal.readthedocs.io/en/latest/ (see :doc:`publishing`). The
-site links to it by default; override with ``JOSH_DOCS_URL`` if it moves.
+The documentation is published from ``docs/`` at
+https://josh-journal.github.io/josh/ (see :doc:`publishing`). The site links
+to it by default; override with ``JOSH_DOCS_URL`` if it moves.
 
 Persistence, backups and updates
 --------------------------------

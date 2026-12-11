@@ -1090,37 +1090,3 @@ table.sortable th:not(.sorttable_sorted):not(.sorttable_sorted_reverse):not(.sor
     font-size: .9em;
   }
 }
-
-.get-involved-form {
-  margin: 2em auto 3em auto;
-
-  h1 {
-    font-weight: 300;
-    font-size: 2em;
-    margin-bottom: .75em;
-  }
-
-  .interest-website {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .get-involved-note {
-    color: #555;
-    font-size: .9em;
-  }
-
-  .btn-primary {
-    background-color: #2E294E;
-    border-color: #2E294E;
-
-    &:hover,
-    &:focus {
-      background-color: #4D4482;
-      border-color: #4D4482;
-    }
-  }
-}

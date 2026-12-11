@@ -26,6 +26,12 @@ module ApplicationHelper
     Rails.application.settings[:contact_email].presence
   end
 
+  # External expression-of-interest form (Google Forms); only HTTPS links.
+  def interest_form_url
+    url = Rails.application.settings[:interest_form_url].to_s
+    url if url.start_with?("https://")
+  end
+
   # Paper title with any supported LaTeX (e.g. "H$_3^+$") rendered as HTML
   def title_html(title)
     TitleFormatter.html(title)

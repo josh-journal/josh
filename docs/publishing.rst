@@ -27,12 +27,11 @@ and generated HTML are local artifacts, not files to commit.
 Published documentation
 -----------------------
 
-The documentation is published by Read the Docs at
-https://josh-journal.readthedocs.io/en/latest/. The root ``.readthedocs.yaml``
-selects Python 3.12, installs ``docs/requirements.txt`` and treats Sphinx
-warnings as build failures. Read the Docs rebuilds the site when changes are
-pushed to the repository; check the build log after each documentation change.
+The documentation is published with GitHub Pages at
+https://josh-journal.github.io/josh/. Check that the published site updates
+after documentation changes are pushed.
 
 The application links to this address by default (``docs_url`` in
 ``config/settings-production.yml``); set ``JOSH_DOCS_URL`` in the deployment
-to override it.
+to override it. The root ``.readthedocs.yaml`` is kept so the project can also
+be built on Read the Docs.

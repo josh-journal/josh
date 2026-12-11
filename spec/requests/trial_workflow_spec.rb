@@ -5,6 +5,8 @@ RSpec.describe "Trial workflow", type: :request do
   before do
     skip "requires JOSH_TRIAL_MODE=simulated" unless JoshTrial.simulated?
     allow(JournalFeatures).to receive(:tracks?).and_return(false)
+    # The trial uses its own search index; create it as the app does at boot.
+    Paper.reindex unless Paper.search_index.exists?
   end
 
   let(:headers) do

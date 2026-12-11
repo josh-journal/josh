@@ -31,7 +31,7 @@ module Josh
     self.settings[:url] = ENV["JOSH_SITE_URL"] if ENV["JOSH_SITE_URL"].present?
     # Public contact channels and documentation location, set per deployment.
     self.settings[:contact_email] = ENV["JOSH_CONTACT_EMAIL"] if ENV["JOSH_CONTACT_EMAIL"].present?
-    self.settings[:noreply_email] = ENV["JOSH_MAIL_FROM"] if ENV["JOSH_MAIL_FROM"].present?
+    self.settings[:interest_form_url] = ENV["JOSH_INTEREST_FORM_URL"] if ENV["JOSH_INTEREST_FORM_URL"].present?
     self.settings[:docs_url] = ENV["JOSH_DOCS_URL"] if ENV["JOSH_DOCS_URL"].present?
     config.hosts << URI.parse(ENV.fetch("JOSH_SITE_URL")).host if Rails.env.production? && ENV["JOSH_SITE_URL"].present?
 

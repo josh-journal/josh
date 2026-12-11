@@ -30,13 +30,29 @@ describe HomeController, type: :controller do
       expect(response.body).to include("JOSH is an independent initiative")
     end
 
-    it "links each role to the expression-of-interest form" do
+    it "declares the JOSH favicon and touch icon" do
+      get :index, format: :html
+      expect(response.body).to include('href="/favicon.ico"', 'href="/apple-touch-icon.png"')
+      %w[favicon.ico favicon-32x32.png icon-192.png apple-touch-icon.png].each do |icon|
+        expect(Rails.root.join("public", icon)).to exist
+      end
+    end
+
+    it "links each role to the external expression-of-interest form" do
       get :index, format: :html
 
       expect(response.body).to have_css("section#get-involved")
       %w[author reviewer editor].each do |role|
-        expect(response.body).to have_link("I'm interested as #{role}", href: get_involved_path(role: role))
+        expect(response.body).to have_link("I'm interested as #{role}", href: "https://forms.example.org/josh")
       end
+    end
+
+    it "does not link to a form that is not HTTPS" do
+      allow(Rails.application.settings).to receive(:[]).and_call_original
+      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("javascript:alert(1)")
+
+      get :index, format: :html
+      expect(response.body).not_to have_link("I'm interested as author")
     end
 
     it "uses the configured documentation URL" do
@@ -50,6 +66,7 @@ describe HomeController, type: :controller do
     it "hides the section when no contact channel is configured" do
       allow(Rails.application.settings).to receive(:[]).and_call_original
       allow(Rails.application.settings).to receive(:[]).with(:contact_email).and_return("")
+      allow(Rails.application.settings).to receive(:[]).with(:interest_form_url).and_return("")
 
       get :index, format: :html
       expect(response.body).not_to have_css("section#get-involved")

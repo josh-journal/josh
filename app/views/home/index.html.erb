@@ -15,7 +15,7 @@
         <% if Rails.application.settings[:submissions_open] %>
           <%= link_to "Submit for review", new_paper_path, class: "btn" %>
         <% end %>
-        <% if InterestExpression.enabled? || contact_email %>
+        <% if interest_form_url || contact_email %>
           <%= link_to "Get involved", "#get-involved", class: "btn" %>
         <% end %>
         <%= link_to "Documentation", documentation_url, class: "btn", target: "_blank", rel: "noopener" %>
@@ -24,7 +24,7 @@
     </div>
   </div>
 
-  <% if InterestExpression.enabled? || contact_email %>
+  <% if interest_form_url || contact_email %>
     <section id="get-involved" class="get-involved" aria-labelledby="get-involved-heading">
       <h2 id="get-involved-heading">Get involved</h2>
       <p>JOSH is being founded by its community. We are looking for researchers and engineers who would like to take part as authors, reviewers or editors.</p>
@@ -33,8 +33,8 @@
           <div class="col-md-4 get-involved-role">
             <h3><%= details[:title] %></h3>
             <p><%= details[:text] %></p>
-            <% if InterestExpression.enabled? %>
-              <%= link_to "I'm interested as #{details[:title].downcase.singularize}", get_involved_path(role: role), class: "btn" %>
+            <% if interest_form_url %>
+              <%= link_to "I'm interested as #{details[:title].downcase.singularize}", interest_form_url, class: "btn", target: "_blank", rel: "noopener" %>
             <% end %>
           </div>
         <% end %>
