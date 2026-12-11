@@ -142,12 +142,62 @@ or use an appropriate network-level check. After deployment, verify access
 control, redirects, assets, migration, search and backups before sharing it.
 Do not publish secrets in the repository or deployment logs.
 
+Staging deployment (integrated)
+-------------------------------
+
+``compose.portainer.trial.yaml`` deploys a complete staging environment as a
+separate stack: the site, its own PostgreSQL, Redis and Elasticsearch, a
+staging editorial bot (``buffy``, ``buffy-worker``) and a separate Cloudflare
+tunnel. Variables are listed in ``.env.staging.example``.
+
+.. code-block:: text
+
+   staging.josh-journal.online      -> http://app:3000    (HTTP Basic)
+   bot-staging.josh-journal.online  -> http://buffy:3000  (webhooks only)
+
+   josh-test-reviews  --webhook-->  site /dispatch      (GH_SECRET)
+                      --webhook-->  bot  /dispatch      (BUFFY_GH_SECRET_TOKEN)
+   bot  --bot API (BOT_SECRET)-->  site /papers/api_*
+   bot  --workflow dispatch-->     josh-test-papers draft-paper.yml
+
+Prerequisites:
+
+1. **Test repositories.** ``josh-journal/josh-test-reviews`` (copy of
+   ``josh-reviews``: issue templates, ``.buffy/templates``, labels) and
+   ``josh-journal/josh-test-papers`` (copy of ``josh-papers``, with the
+   variables ``INARA_IMAGE`` and ``REVIEWS_REPO=josh-journal/josh-test-reviews``
+   and the secret ``BOT_TOKEN``). The bot account needs Admin on the first and
+   Write on the second.
+2. **Editors team.** A team ``staging-editors`` containing the test editor;
+   its numeric id goes in ``JOSH_TRIAL_EDITOR_TEAM_ID``.
+3. **Token.** A fine-grained token of the bot account limited to the two test
+   repositories: Issues and Actions read and write, Contents read, and
+   organization Members read. It is used as ``GH_TOKEN`` by the site and the
+   staging bot, and as ``BOT_TOKEN`` in ``josh-test-papers``.
+4. **ORCID Sandbox.** A Sandbox account (Sandbox only sends email to
+   ``@mailinator.com`` addresses) and a developer application with the
+   redirect URI ``https://staging.josh-journal.online/auth/orcid/callback``.
+5. **Tunnel.** A second tunnel with the two routes above.
+
+Then create the stack (``-p josh-staging``), add the two webhooks to
+``josh-test-reviews`` (events *Issues* and *Issue comments*) and sign in with
+the configured ORCID Sandbox account: it becomes the first editor.
+
+The staging bot runs the production configuration of the fork with
+``BUFFY_EDITORS_TEAM_ID``, ``BUFFY_PAPERS_REPO`` and ``BUFFY_JOSH_API_URL``
+set, which also enables the website responders: ``start review`` (opens the
+review issue through the site; it requires an editor and two reviewers),
+``assign ... as editor`` and ``reject`` update the site.
+
 Limitations
 -----------
 
-Only the submission, pre-review and review-start flow is simulated, not the
-complete editorial bot. Bot APIs, GitHub webhooks, editor onboarding and PDF
-generation are disabled in both trial modes; email delivery is disabled in
+In the simulated mode only the submission, pre-review and review-start flow is
+simulated, not the editorial bot; bot APIs and GitHub webhooks are disabled.
+The integrated mode accepts GitHub webhooks and the bot API (authenticated by
+``GH_SECRET`` and ``BOT_SECRET``, exempt from HTTP Basic) so that the staging
+bot can be tested. In both modes deposits, retractions, editor onboarding and
+PDF redirects are disabled; email delivery is disabled in
 staging and simulated submissions. DOI deposit, JOSH-specific Inara and Buffy
 integration, notifications, and the full review lifecycle are not verified.
 The isolated component checks above do not change this. Do not use this setup as

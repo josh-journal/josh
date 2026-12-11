@@ -1,6 +1,7 @@
 **Submitting author:** <!--author-handle--><%= paper.submitting_author.github_username %><!--end-author-handle--> (<%= link_to paper.submitting_author.name, paper.submitting_author.orcid_url %>)
 **Repository:** <!--target-repository--><%= paper.repository_url %><!--end-target-repository-->
 **Branch with paper.md** (empty if default branch): <!--branch--><%= branch.to_s %><!--end-branch-->
+**Paper path:** <!--paper-path-->paper.md<!--end-paper-path-->
 **Version:** <!--version--><%= paper.software_version %><!--end-version-->
 **Editor:** <!--editor--><%= editor %><!--end-editor-->
 **Reviewers:** <!--reviewers-list--><%= reviewers.join(', ') %><!--end-reviewers-list-->
@@ -23,7 +24,9 @@ Please avoid lengthy details of difficulties in the review thread. Instead, plea
 
 ## Reviewer instructions
 
-JOSH review guidelines and checklists are not yet approved. Do not use this template to start a review until the JOSH workflow is configured.
+This is a **JOSH pilot review**. Each reviewer completes their own checklist, built from the JOSH [review framework](https://josh-journal.github.io/josh/review_criteria.html): post a comment containing only `@<%= Rails.application.settings["bot_username"] %> generate my checklist` and the bot turns it into your checklist. Be explicit about what you **inspected**, **executed/tested** or **independently reproduced**; physical reproduction is not required unless agreed with the editor.
+
+Please read the [reviewer guidelines](https://josh-journal.github.io/josh/reviewer_guidelines.html) and disclose any conflict of interest privately to `<%= Rails.application.settings["contact_email"] %>` before starting.
 
 
 ## Checklists

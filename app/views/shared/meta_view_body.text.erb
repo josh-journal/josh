@@ -1,6 +1,7 @@
 **Submitting author:** <!--author-handle--><%= paper.submitting_author.github_username %><!--end-author-handle--> (<%= link_to paper.submitting_author.name, paper.submitting_author.orcid_url %>)
 **Repository:** <!--target-repository--><%= paper.repository_url %><!--end-target-repository-->
 **Branch with paper.md** (empty if default branch): <!--branch--><%= paper.git_branch %><!--end-branch-->
+**Paper path:** <!--paper-path-->paper.md<!--end-paper-path-->
 **Version:** <!--version--><%= paper.software_version %><!--end-version-->
 **Editor:** <!--editor-->Pending<!--end-editor-->
 **Reviewers:** <!--reviewers-list-->Pending<!--end-reviewers-list-->
@@ -36,5 +37,5 @@ The AEiC suggestion for the handling editor is <%= suggested_editor %>.
 The <%= abbreviation %> submission bot @<%= botname %> is here to help you find and assign reviewers and start the main review. To find out what @<%= botname %> can do for you type:
 
 ```
-@<%= botname %> commands
+@<%= botname %> help
 ```

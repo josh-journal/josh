@@ -56,12 +56,25 @@ class ApplicationController < ActionController::Base
 
 private
 
+  # Bot actions that publish or retract papers stay disabled in every test mode.
+  TRIAL_BLOCKED_DISPATCH_ACTIONS = %w[api_deposit api_retract].freeze
+
   def protect_simulated_integrations
     return unless JoshTrial.enabled?
-    return unless controller_name == "dispatch" || controller_name == "onboardings" ||
-      (controller_name == "papers" && action_name == "show" && request.format.pdf?)
+    return unless trial_integration_blocked?
 
     render plain: "This integration is unavailable in test mode.", status: :forbidden
+  end
+
+  # The integrated trial (staging) accepts GitHub webhooks and the editorial
+  # bot API, which still require GH_SECRET and BOT_SECRET. The simulated trial
+  # has no real GitHub repositories, so it accepts neither.
+  def trial_integration_blocked?
+    return true if controller_name == "onboardings"
+    return true if controller_name == "papers" && action_name == "show" && request.format.pdf?
+    return false unless controller_name == "dispatch"
+
+    JoshTrial.simulated? || TRIAL_BLOCKED_DISPATCH_ACTIONS.include?(action_name)
   end
 
   def current_user

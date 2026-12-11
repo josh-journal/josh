@@ -1,5 +1,6 @@
 require "digest"
 require "uri"
+require "rack/auth/basic"
 
 module JoshTrial
   MODES = %w[off simulated integrated].freeze
@@ -72,5 +73,21 @@ module JoshTrial
       Digest::SHA256.hexdigest(password), Digest::SHA256.hexdigest(ENV.fetch("JOSH_TRIAL_PASSWORD"))
     )
     username_matches & password_matches
+  end
+
+  # HTTP Basic protection for test deployments. In the integrated trial the
+  # GitHub webhook and the editorial bot API are exempt: they cannot send the
+  # test password and are authenticated by GH_SECRET (HMAC signature) and
+  # BOT_SECRET instead.
+  class BasicAuth < Rack::Auth::Basic
+    MACHINE_PATHS = %r{\A/(?:dispatch|papers/api_[a-z_]+)\z}
+
+    def call(env)
+      if JoshTrial.integrated? && env["REQUEST_METHOD"] == "POST" && env["PATH_INFO"].to_s.match?(MACHINE_PATHS)
+        @app.call(env)
+      else
+        super
+      end
+    end
   end
 end

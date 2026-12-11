@@ -481,6 +481,8 @@ describe Paper do
     it { is_expected.to match /Reviewers:/ }
     it { is_expected.to match /\/papers\/#{paper.sha}/ }
     it { is_expected.to match /#{paper.repository_url}/ }
+    it { is_expected.to include "<!--paper-path-->paper.md<!--end-paper-path-->" }
+    it { is_expected.to include "generate my checklist" }
   end
 
   describe "#meta_review_body" do
@@ -517,6 +519,7 @@ describe Paper do
       end
 
       it { is_expected.to match "Currently, there isn't a JOSS editor assigned" }
+      it { is_expected.to include "<!--paper-path-->paper.md<!--end-paper-path-->" }
     end
   end
 

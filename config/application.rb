@@ -2,7 +2,6 @@ require_relative "boot"
 require_relative "../lib/josh_trial"
 
 require "rails/all"
-require "rack/auth/basic"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -33,6 +32,7 @@ module Josh
     self.settings[:contact_email] = ENV["JOSH_CONTACT_EMAIL"] if ENV["JOSH_CONTACT_EMAIL"].present?
     self.settings[:interest_form_url] = ENV["JOSH_INTEREST_FORM_URL"] if ENV["JOSH_INTEREST_FORM_URL"].present?
     self.settings[:docs_url] = ENV["JOSH_DOCS_URL"] if ENV["JOSH_DOCS_URL"].present?
+    self.settings[:bot_username] = ENV["JOSH_BOT_USERNAME"] if ENV["JOSH_BOT_USERNAME"].present?
     config.hosts << URI.parse(ENV.fetch("JOSH_SITE_URL")).host if Rails.env.production? && ENV["JOSH_SITE_URL"].present?
 
     JoshTrial.validate!
@@ -41,7 +41,7 @@ module Josh
       self.settings[:reviews] = "trial/local" if JoshTrial.simulated?
       self.settings[:reviews] = ENV.fetch("JOSH_TRIAL_REVIEWS_REPOSITORY") if JoshTrial.integrated?
       self.settings[:papers_repo] = ENV.fetch("JOSH_TRIAL_PAPERS_REPOSITORY") if JoshTrial.integrated?
-      config.middleware.insert_before ActionDispatch::Static, Rack::Auth::Basic, "JOSH test environment" do |username, password|
+      config.middleware.insert_before ActionDispatch::Static, JoshTrial::BasicAuth, "JOSH test environment" do |username, password|
         JoshTrial.authenticate(username, password)
       end
     end

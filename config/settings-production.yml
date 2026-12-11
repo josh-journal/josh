@@ -23,6 +23,6 @@ product: "hardware"
 submissions_open: false
 submission_enquiry: ""
 paper_types: []
-bot_username: ""
+bot_username: "josh-editorialbot"
 features:
   tracks: false

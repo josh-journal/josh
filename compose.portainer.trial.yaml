@@ -1,3 +1,14 @@
+# JOSH test deployment (staging), e.g. https://staging.josh-journal.online.
+# Deploy as a separate Portainer stack ("josh-staging") with its own Cloudflare
+# tunnel, database, Redis and search index: it never shares resources with
+# the production stack. The whole site is protected with HTTP Basic.
+#
+# JOSH_TRIAL_MODE=simulated: local test identities and issues, no GitHub.
+# JOSH_TRIAL_MODE=integrated: ORCID Sandbox, the test repositories
+# josh-journal/josh-test-reviews and josh-test-papers, and a staging editorial
+# bot (buffy, buffy-worker) connected to this site. See docs/testing.rst.
+# The bot variables are required, so this file deploys the integrated setup.
+
 services:
   app:
     build:
@@ -12,10 +23,22 @@ services:
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?Set SECRET_KEY_BASE}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
       JOSH_TRIAL_DATABASE_URL: postgresql://josh:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/josh
-      JOSH_TRIAL_MODE: simulated
+      JOSH_TRIAL_MODE: ${JOSH_TRIAL_MODE:-simulated}
       JOSH_TRIAL_USERNAME: ${JOSH_TRIAL_USERNAME:?Set JOSH_TRIAL_USERNAME}
       JOSH_TRIAL_PASSWORD: ${JOSH_TRIAL_PASSWORD:?Set JOSH_TRIAL_PASSWORD}
       JOSH_SITE_URL: ${JOSH_SITE_URL:?Set JOSH_SITE_URL}
+      # Integrated mode only (checked at startup when it is enabled).
+      ORCID_KEY: ${ORCID_KEY:-}
+      ORCID_SECRET: ${ORCID_SECRET:-}
+      GH_TOKEN: ${GH_TOKEN:-}
+      GH_SECRET: ${GH_SECRET:-}
+      BOT_SECRET: ${BOT_SECRET:-}
+      JOSH_TRIAL_REVIEWS_REPOSITORY: ${JOSH_TRIAL_REVIEWS_REPOSITORY:-}
+      JOSH_TRIAL_PAPERS_REPOSITORY: ${JOSH_TRIAL_PAPERS_REPOSITORY:-}
+      JOSH_TRIAL_EDITOR_TEAM_ID: ${JOSH_TRIAL_EDITOR_TEAM_ID:-}
+      JOSH_TRIAL_EDITOR_ORCID: ${JOSH_TRIAL_EDITOR_ORCID:-}
+      JOSH_TRIAL_EDITOR_LOGIN: ${JOSH_TRIAL_EDITOR_LOGIN:-}
+      JOSH_BOT_USERNAME: ${BUFFY_BOT_GH_USER:-josh-editorialbot}
       REDIS_URL: redis://redis:6379/1
       ELASTICSEARCH_URL: http://elasticsearch:9200
     volumes:
@@ -81,6 +104,48 @@ services:
       interval: 10s
       timeout: 5s
       retries: 30
+
+  # Staging editorial bot: listens to the test reviews repository
+  # (webhook https://bot-staging.josh-journal.online/dispatch, tunnel route to
+  # http://buffy:3000) and calls this site's bot API with BOT_SECRET.
+  buffy:
+    image: ${BUFFY_IMAGE:-ghcr.io/josh-journal/buffy:main}
+    restart: unless-stopped
+    init: true
+    command: ["bundle", "exec", "puma", "-C", "./puma-config.rb"]
+    environment: &buffy-environment
+      RACK_ENV: production
+      BUFFY_BOT_GH_USER: ${BUFFY_BOT_GH_USER:-josh-editorialbot}
+      BUFFY_GH_ACCESS_TOKEN: ${BUFFY_GH_ACCESS_TOKEN:-${GH_TOKEN:-}}
+      BUFFY_GH_SECRET_TOKEN: ${BUFFY_GH_SECRET_TOKEN:?Set BUFFY_GH_SECRET_TOKEN}
+      BUFFY_EDITORS_TEAM_ID: ${JOSH_TRIAL_EDITOR_TEAM_ID:?Set JOSH_TRIAL_EDITOR_TEAM_ID}
+      BUFFY_PAPERS_REPO: ${JOSH_TRIAL_PAPERS_REPOSITORY:?Set JOSH_TRIAL_PAPERS_REPOSITORY}
+      BUFFY_JOSH_API_URL: ${JOSH_SITE_URL:?Set JOSH_SITE_URL}
+      BUFFY_JOSH_API_KEY: ${BOT_SECRET:?Set BOT_SECRET}
+      REDIS_URL: redis://redis:6379/2
+      WEB_CONCURRENCY: "0"
+    networks: [frontend, backend]
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit(Net::HTTP.get_response(URI('http://127.0.0.1:3000/status')).code == '200' ? 0 : 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  buffy-worker:
+    image: ${BUFFY_IMAGE:-ghcr.io/josh-journal/buffy:main}
+    restart: unless-stopped
+    init: true
+    command: ["bundle", "exec", "sidekiq", "-t", "45", "-r", "./app/lib/workers.rb"]
+    environment: *buffy-environment
+    networks: [frontend, backend]
+    stop_grace_period: 60s
+    depends_on:
+      redis:
+        condition: service_healthy
 
   cloudflared:
     image: cloudflare/cloudflared:2026.12.0
