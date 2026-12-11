@@ -134,7 +134,8 @@ services:
       BUFFY_GH_ACCESS_TOKEN: ${BUFFY_GH_ACCESS_TOKEN:?Set BUFFY_GH_ACCESS_TOKEN}
       BUFFY_GH_SECRET_TOKEN: ${BUFFY_GH_SECRET_TOKEN:?Set BUFFY_GH_SECRET_TOKEN}
       REDIS_URL: redis://redis:6379/2
-      WEB_CONCURRENCY: "1"
+      # Puma single mode: one process is enough for the webhook traffic.
+      WEB_CONCURRENCY: "0"
     # frontend: reachable by cloudflared and able to call the GitHub API;
     # backend: Redis.
     networks: [frontend, backend]

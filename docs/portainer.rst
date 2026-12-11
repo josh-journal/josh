@@ -211,7 +211,10 @@ listens to ``josh-reviews`` and reads its message templates from
    **Actions: Read and write** (dispatching the draft-paper workflow),
    **Contents: Read-only**; organization permission **Members: Read-only**
    (checking the ``editorial-board`` team). An organization owner approves it
-   under *Settings > Personal access tokens > Pending requests*.
+   under *Settings > Personal access tokens > Pending requests*. A token
+   cannot exceed its owner's access: the bot account needs **Admin** on
+   ``josh-reviews`` and at least **Write** on ``josh-papers`` (the
+   organization's base permission is read).
 3. **Stack variables.** Add ``BUFFY_GH_ACCESS_TOKEN`` (the token) and
    ``BUFFY_GH_SECRET_TOKEN`` (``openssl rand -hex 32``) and update the stack
    with **Re-pull image**. Both containers must be running and ``buffy``
