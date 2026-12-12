@@ -30,6 +30,7 @@ services:
       # Integrated mode only (checked at startup when it is enabled).
       ORCID_KEY: ${ORCID_KEY:-}
       ORCID_SECRET: ${ORCID_SECRET:-}
+      JOSH_TRIAL_ORCID_SANDBOX: ${JOSH_TRIAL_ORCID_SANDBOX:-true}
       GH_TOKEN: ${GH_TOKEN:-}
       GH_SECRET: ${GH_SECRET:-}
       BOT_SECRET: ${BOT_SECRET:-}

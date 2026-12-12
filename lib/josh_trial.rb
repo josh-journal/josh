@@ -21,6 +21,13 @@ module JoshTrial
     mode == "integrated"
   end
 
+  # The integrated trial signs in with ORCID Sandbox unless
+  # JOSH_TRIAL_ORCID_SANDBOX=false, which uses the production ORCID public API
+  # (a separate client registered for the staging redirect URI).
+  def self.orcid_sandbox?
+    integrated? && ENV.fetch("JOSH_TRIAL_ORCID_SANDBOX", "true").strip.downcase != "false"
+  end
+
   def self.validate!
     raise "Invalid JOSH_TRIAL_MODE: #{mode}" unless MODES.include?(mode)
     return unless enabled?
@@ -47,7 +54,7 @@ module JoshTrial
       end
       raise "JOSH_TRIAL_EDITOR_TEAM_ID must be numeric" unless ENV.fetch("JOSH_TRIAL_EDITOR_TEAM_ID").match?(/\A\d+\z/)
       unless ENV.fetch("JOSH_TRIAL_EDITOR_ORCID").match?(/\A\d{4}-\d{4}-\d{4}-\d{3}[\dX]\z/i)
-        raise "JOSH_TRIAL_EDITOR_ORCID must be an ORCID Sandbox identifier"
+        raise "JOSH_TRIAL_EDITOR_ORCID must be an ORCID identifier"
       end
       unless ENV.fetch("JOSH_TRIAL_EDITOR_LOGIN").match?(/\A[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?\z/i)
         raise "JOSH_TRIAL_EDITOR_LOGIN must be a GitHub username"

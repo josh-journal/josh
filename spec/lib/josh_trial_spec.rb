@@ -15,6 +15,30 @@ RSpec.describe JoshTrial do
     end
   end
 
+  describe ".orcid_sandbox?" do
+    def with_env(value)
+      allow(ENV).to receive(:fetch).and_call_original
+      allow(ENV).to receive(:fetch).with("JOSH_TRIAL_ORCID_SANDBOX", "true").and_return(value)
+    end
+
+    it "uses ORCID Sandbox by default in the integrated trial" do
+      allow(described_class).to receive(:mode).and_return("integrated")
+      with_env("true")
+      expect(described_class.orcid_sandbox?).to be(true)
+    end
+
+    it "uses production ORCID when JOSH_TRIAL_ORCID_SANDBOX=false" do
+      allow(described_class).to receive(:mode).and_return("integrated")
+      with_env("false")
+      expect(described_class.orcid_sandbox?).to be(false)
+    end
+
+    it "is never used outside the integrated trial" do
+      allow(described_class).to receive(:mode).and_return("off")
+      expect(described_class.orcid_sandbox?).to be(false)
+    end
+  end
+
   describe JoshTrial::BasicAuth do
     let(:app) { ->(_env) { [200, {}, ["ok"]] } }
     let(:middleware) { described_class.new(app, "test") { |u, p| u == "user" && p == "pass" } }

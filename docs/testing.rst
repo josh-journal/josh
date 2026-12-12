@@ -174,9 +174,12 @@ Prerequisites:
    repositories: Issues and Actions read and write, Contents read, and
    organization Members read. It is used as ``GH_TOKEN`` by the site and the
    staging bot, and as ``BOT_TOKEN`` in ``josh-test-papers``.
-4. **ORCID Sandbox.** A Sandbox account (Sandbox only sends email to
-   ``@mailinator.com`` addresses) and a developer application with the
-   redirect URI ``https://staging.josh-journal.online/auth/orcid/callback``.
+4. **ORCID.** A public API client with the redirect URI
+   ``https://staging.josh-journal.online/auth/orcid/callback``. Either register
+   it on production ORCID (*Developer tools* of any ORCID account) and set
+   ``JOSH_TRIAL_ORCID_SANDBOX=false``, or use ORCID Sandbox (the default),
+   which only verifies ``@mailinator.com`` addresses and may reject them as
+   disposable. Only the ``/authenticate`` scope is requested in either case.
 5. **Tunnel.** A second tunnel with the two routes above.
 
 Then create the stack (``-p josh-staging``), add the two webhooks to

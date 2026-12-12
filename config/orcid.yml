@@ -2,15 +2,15 @@
 
 production:
   site: <%= ENV.fetch("JOSH_SITE_URL", "https://example.invalid") %>
-  authorize_url: http://orcid.org/oauth/authorize?show_login=true
-  token_url: http://pub.orcid.org/oauth/token
+  authorize_url: https://orcid.org/oauth/authorize?show_login=true
+  token_url: https://orcid.org/oauth/token
   client_id: <%= ENV["ORCID_KEY"] %>
   client_secret: <%= ENV["ORCID_SECRET"] %>
 
 development:
   site: http://0.0.0.0:3000
-  authorize_url: http://orcid.org/oauth/authorize#show_login
-  token_url: http://pub.orcid.org/oauth/token
+  authorize_url: https://orcid.org/oauth/authorize#show_login
+  token_url: https://orcid.org/oauth/token
   client_id: <%= ENV["ORCID_KEY"] %>
   client_secret: <%= ENV["ORCID_SECRET"] %>
 

@@ -15,7 +15,7 @@ Rails.application.config.middleware.use OmniAuth::Builder do
     client_id = JoshTrial.integrated? ? ENV.fetch("ORCID_KEY") : settings['client_id']
     client_secret = JoshTrial.integrated? ? ENV.fetch("ORCID_SECRET") : settings['client_secret']
     provider :orcid, client_id, client_secret,
-    sandbox: JoshTrial.integrated?,
+    sandbox: JoshTrial.orcid_sandbox?,
     authorize_params: {
       scope: '/authenticate'
     },
