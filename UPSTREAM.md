@@ -71,7 +71,7 @@ At the pinned Inara commit, the README documents `paper.md` input and PDF, HTML,
 
 ## Hosting
 
-Heroku and Render were evaluated earlier as hosted options; neither has been deployed. The selected path is self-hosting: a single Docker Compose stack (`compose.portainer.production.yaml`) managed by Portainer on a Linux server, exposed only through a Cloudflare Tunnel for the domain `josh-journal.online`, with no inbound ports opened. All images are built from the single `Dockerfile`. See [docs/portainer.rst](docs/portainer.rst).
+Heroku and Render were evaluated earlier as hosted options; neither has been deployed. The selected path is self-hosting: a single Docker Compose stack (`compose.portainer.production.yaml`) managed by Portainer on a Linux server, exposed only through a Cloudflare Tunnel for the domain `josh-journal.online`, with no inbound ports opened. All images are built from the single `Dockerfile`. See [docs/developers/portainer.rst](docs/developers/portainer.rst).
 
 Buffy and Inara are not part of the current stack. Buffy will be added as additional services in the same stack once the reviews repository and bot account exist; Inara runs from GitHub Actions in the papers repository, not on the server.
 

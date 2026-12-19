@@ -22,7 +22,7 @@ This Compose setup is for local development only: its database password and unse
 
 ### Deployment (Portainer and Cloudflare Tunnel)
 
-The public pre-launch website runs as a single Portainer stack, `compose.portainer.production.yaml`: Rails, PostgreSQL, daily database backups, Redis, Elasticsearch and a Cloudflare Tunnel connector for `josh-journal.online`. No host port is opened. All images are built from the single multi-stage `Dockerfile`. The documentation is published at <https://josh-journal.github.io/josh/>. See [the deployment guide](docs/portainer.rst) for DNS, tunnel, contact email, secrets and verification steps.
+The public pre-launch website runs as a single Portainer stack, `compose.portainer.production.yaml`: Rails, PostgreSQL, daily database backups, Redis, Elasticsearch and a Cloudflare Tunnel connector for `josh-journal.online`. No host port is opened. All images are built from the single multi-stage `Dockerfile`. The documentation is published at <https://josh-journal.github.io/josh/>. See [the deployment guide](docs/developers/portainer.rst) for DNS, tunnel, contact email, secrets and verification steps.
 
 A password-protected simulated trial stack (`compose.portainer.trial.yaml`) is also available. Neither stack is an operational publishing workflow: Buffy, Inara, ORCID and DOI services are later phases.
 
@@ -38,7 +38,7 @@ Open <http://localhost:3002> and enter `trial` / `trial` in the browser's access
 
 Stop with Ctrl+C, then run `docker compose -p josh-trial -f compose.yaml -f compose.trial.yaml down`. Do not add `-v` unless you intend to delete the trial data. The separate regular Compose environment is unaffected.
 
-For ORCID Sandbox and GitHub test repositories, staging prerequisites, and limitations, see [testing.rst](docs/testing.rst). No staging service has been deployed.
+For ORCID Sandbox and GitHub test repositories, staging prerequisites, and limitations, see [testing.rst](docs/developers/testing.rst). No staging service has been deployed.
 
 ### Without Docker
 

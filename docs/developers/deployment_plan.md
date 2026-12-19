@@ -7,7 +7,7 @@ This plan covers what remains to turn the public pre-launch website into a
 working JOSS-style editorial platform: the editorial bot (Buffy), manuscript
 compilation (Inara), the review and papers repositories, identifiers and
 operations. It does not replace the editorial prerequisites in
-[editorial status](editorial-status.rst): no real submission should be opened
+[journal status](../about/status.md): no real submission should be opened
 until policies, the editorial team and a confidential channel exist.
 
 ## 1. Where we are
@@ -105,7 +105,7 @@ header).
    configuration and keep only what the pilot needs:
    - help, hello, assign/unassign editor, add/remove reviewers, invitations;
    - **reviewer checklist** using a JOSH hardware template stored in
-     `josh-reviews` (built from the [review criteria](review_criteria.md) and
+     `josh-reviews` (built from the [review criteria](../reviewers/review-criteria.md) and
      the three evidence levels), kept short and checkable;
    - start review, set version, set archive (Zenodo DOI), check references;
    - `generate pdf` → `github_action` responder dispatching
@@ -144,9 +144,9 @@ add two reviewers, start review, checklist creation, `generate pdf`.
 1. Fork `openjournals/inara` to `josh-journal/inara`. Add a `josh` journal
    profile: LaTeX/HTML templates, JOSH logo and colours, journal name, empty
    ISSN/DOI prefix until assigned, and the `contact_email` handling decided in
-   [submitting](submitting.md). Map the manuscript `contribution_type` field
-   (hardware metapaper, dataset, protocol, review) to the article type instead
-   of upstream's `other`.
+   [preparing your paper](../authors/preparing-your-paper.md). JOSH has a single
+   article type (hardware paper, decided 2026-12-12); set it as the article
+   type instead of upstream's `other`.
 2. Build and publish the image to `ghcr.io/josh-journal/inara` from a workflow
    in the fork; pin tags.
 3. In `josh-papers`, add workflows (adapted from `openjournals/joss-papers`,
@@ -157,7 +157,7 @@ add two reviewers, start review, checklist creation, `generate pdf`.
    - accept workflow: production PDF, JATS, Crossref XML and CFF, committed to
      `josh-papers` and served with GitHub Pages
      (`https://josh-journal.github.io/josh-papers/` or a custom subdomain).
-4. Test with the four [manuscript templates](submitting.md) and at least one
+4. Test with the [hardware paper template](../authors/paper-template.md) and at least one
    real pilot paper. Never publish outputs with JOSS branding or ISSN.
 
 ### B4. Identifiers, archiving and indexing
@@ -170,7 +170,7 @@ add two reviewers, start review, checklist creation, `generate pdf`.
 - **ISSN:** requires a publisher and a publication record; apply once the
   first articles exist (*verify* national ISSN centre requirements).
 - Portico deposit stays disabled (`portico:deposit` is Open Journals-specific).
-- Later: DOAJ and Scopus requirements in [policies](policies.md).
+- Later: DOAJ and Scopus requirements in [policies](../about/ethics.md).
 
 ### B5. Operations
 
@@ -193,7 +193,7 @@ add two reviewers, start review, checklist creation, `generate pdf`.
 2. Fix gaps, then configure production (B1–B3 with the real repositories).
 3. Open submissions **only to invited pilot authors**, with the editorial
    prerequisites met, and measure time per stage as in the
-   [editorial workflow](editorial_workflow.md).
+   [editorial workflow](../editors/workflow.md).
 
 ## 4. Order and dependencies
 
@@ -211,7 +211,7 @@ B5 operations: email before B1; backups/monitoring before real submissions
 |---|---|---|
 | DOI provider | Crossref membership / alternative | First acceptance |
 | Publisher and ISSN | Host institution, association or independent | Indexing |
-| Pilot article types | Hardware metapaper only, or all four | B2/B3 templates |
+| Pilot article types | Decided 2026-12-12: hardware paper only | — |
 | Two-reviewer enforcement | Custom Buffy responder / manual editor check | B2 |
 | Reviewer checklist length | Short checkbox list vs full framework | B2 |
 | Transactional email service | Any provider with domain authentication | B1 |

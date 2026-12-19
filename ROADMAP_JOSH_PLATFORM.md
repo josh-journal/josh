@@ -15,11 +15,11 @@ Latest recorded local validation: normal-mode suite passed 610 examples with thr
 
 Decisions recorded: use a hybrid hardware metadata model (minimum fields in the form, detailed evidence in the paper/repository). Hosting (updated 2026-12-11): self-hosted single Portainer stack exposed through a Cloudflare Tunnel on the domain `josh-journal.online`, with documentation on GitHub Pages; Heroku and Render are no longer pursued. The foundation-pack charter and policies are consultation drafts, not approved policy. Still needed: production domain/contact details, review/papers repository names, exact hardware criteria and terminology, and deployment credentials. Do not configure production ORCID, webhooks, or credentials until those are settled.
 
-Editorial direction for consultation: include hardware metapapers relevant to research in any discipline, hardware-focused datasets or protocols that demonstrate a substantial improvement to identifiable open hardware or establish its limits of use, and critical reviews of open hardware; ordinary datasets generated with hardware are not sufficient. Actual research use or convincing validation may demonstrate relevance. Designs not yet physically built may be considered with credible evidence and appropriately limited claims. Propose at least six months of public availability for hardware, dataset and protocol repositories, with relevant activity evidenced by means suited to hardware development, not commit counts alone; critical reviews are exempt from this age requirement. Use the OSHWA definition as a reference without requiring certification. The [scope](./docs/scope.md), [review framework](./docs/review_criteria.md), [editor profiles](./docs/editing.md), [draft manuscript templates](./docs/submitting.md#draft-manuscript-templates) and [conflict policy](./docs/COI.md) require consultation, pilot testing and editorial approval; they do not authorize submissions or technical implementation.
+Editorial direction (decided 2026-12-12): a single article type, the hardware paper (750–3,000 words), about open-source hardware relevant to research in any discipline; datasets, protocols and reviews are not accepted for now. The editorial guides are in [docs/](./docs/index.rst): about the journal, guide for authors, guide for reviewers and guide for editors.
 
-On 2026-12-10 the requested manuscript ranges and draft metadata were selected: 750–3,000 words for hardware, datasets and protocols; 1,500–5,000 for reviews. Editorial and host approval and a working confidential channel remain pending. Isolated upstream tests passed for four Buffy responders and compiled synthetic examples from all four templates to PDF and JATS, but did not validate JOSH integration or publication metadata. See [testing](./docs/testing.rst) for the limits, including upstream JOSS branding and the single-reviewer start check.
+On 2026-12-10 isolated upstream tests passed for four Buffy responders and compiled synthetic manuscripts to PDF and JATS; the single hardware paper template has not yet been retested. A working confidential channel and an editorial team remain pending.
 
-The remaining platform work (Buffy, Inara, review and papers repositories, identifiers and operations) is planned in [docs/deployment_plan.md](./docs/deployment_plan.md).
+The remaining platform work (Buffy, Inara, review and papers repositories, identifiers and operations) is planned in [docs/developers/deployment_plan.md](docs/developers/deployment_plan.md).
 
 ## Stage P0 — Upstream audit
 - [x] Read current JOSS installation and deployment documentation.
@@ -49,7 +49,7 @@ The remaining platform work (Buffy, Inara, review and papers repositories, ident
 - [x] Configure PostgreSQL, Redis and search service for local use — Docker Compose starts PostgreSQL 13, Redis 7, Elasticsearch 9 and the Rails app for local development; this is not staging/production configuration.
 - [x] Prepare Sphinx documentation and Read the Docs configuration; publication requires importing the repository in a Read the Docs account.
 - [x] Publish documentation — published at <https://josh-journal.github.io/josh/> and linked from the application.
-- [~] Provide a restricted local trial and prepare a staging image — simulated author submission, pre-review and review issue creation are covered by tests. ORCID Sandbox redirect is tested without real credentials; real sandbox and GitHub integrations, staging hosting and the full bot lifecycle remain unverified. See [testing.rst](./docs/testing.rst).
+- [~] Provide a restricted local trial and prepare a staging image — simulated author submission, pre-review and review issue creation are covered by tests. ORCID Sandbox redirect is tested without real credentials; real sandbox and GitHub integrations, staging hosting and the full bot lifecycle remain unverified. See [testing.rst](docs/developers/testing.rst).
 - [~] Configure background scheduler/jobs — inherited tasks and risks documented; external email, branch cleanup and Portico tasks are blocked in trial mode. A production scheduler and duplicate/missed-run handling remain undecided.
 - [!] Connect test GitHub organization and webhook — requires a JOSH test organization/repository and credentials.
 - [!] Connect staging Buffy instance — requires a staging deployment and JOSH bot configuration.
@@ -64,7 +64,7 @@ The remaining platform work (Buffy, Inara, review and papers repositories, ident
 - [x] Decide which hardware metadata belongs in web forms vs paper/repository templates — user selected a hybrid model.
 - [~] Define the minimum web fields — proposed for pilot: contribution type (hardware metapaper, hardware-focused dataset, protocol or critical review), research field, versioned release identifier and public contribution repository where applicable; for datasets/protocols, identify the associated open hardware and version. Reviews are exempt from the six-month repository-age screen. Existing form captures version and repository but not these other fields and currently requires a Git repository even for reviews. Detailed CAD/source files, BOM, build instructions, test evidence, safety information, limitations and domain-specific details stay in the paper/repository.
 - [!] Add contribution type and associated-hardware fields only where justified — implement only after the pilot validates required fields and their existing metadata path; version and repository are already captured.
-- [~] Link hardware review checklist from submission and editor screens — a draft is linked in the trial environment and documented in [hardware-pilot.rst](./docs/hardware-pilot.rst); it needs pilot validation and editorial approval before official use.
+- [~] Link hardware review checklist from submission and editor screens — a draft is linked in the trial environment and documented in [review criteria](./docs/reviewers/review-criteria.md); it needs pilot validation and editorial approval before official use.
 - [~] Add clear reproduction-status language — the trial checklist distinguishes “Inspected”, “Executed/tested”, and “Independently reproduced”; validate these distinctions in the pilot and never imply reproduction from inspection alone.
 - [x] Avoid deep schema changes until workflow needs are proven.
 - [ ] Submit reusable improvements upstream where appropriate.
@@ -72,14 +72,14 @@ The remaining platform work (Buffy, Inara, review and papers repositories, ident
 **Acceptance:** not met; proposed metadata and evidence labels need editorial approval, a checklist, and pilot validation before web implementation.
 
 ## Stage P4 — Production readiness
-- [x] Select host — self-hosted Portainer stack behind a Cloudflare Tunnel (no inbound ports); see [docs/portainer.rst](./docs/portainer.rst).
+- [x] Select host — self-hosted Portainer stack behind a Cloudflare Tunnel (no inbound ports); see [docs/developers/portainer.rst](docs/developers/portainer.rst).
 - [x] Deploy the public pre-launch site — single `Dockerfile` (non-root runtime) and production stack with daily PostgreSQL dumps, live at `https://josh-journal.online`. A protected simulated trial stack is also available.
 - [ ] Separate staging/production and secrets.
-- [~] Configure TLS, backups and restore test — production-mode HTTPS redirect tested locally; a disposable PostgreSQL schema and marker were backed up and restored locally. Real hosted TLS, backup retention and recovery tests remain outstanding; see [operations.rst](./docs/operations.rst).
+- [~] Configure TLS, backups and restore test — production-mode HTTPS redirect tested locally; a disposable PostgreSQL schema and marker were backed up and restored locally. Real hosted TLS, backup retention and recovery tests remain outstanding; see [operations.rst](docs/developers/operations.rst).
 - [ ] Configure monitoring, logs and alerts.
 - [~] Review authentication, permissions and webhook security — trial access/role checks and bot secret fail-closed behavior are tested. The inherited webhook parser uses an HMAC SHA-1 signature; broader security review and real integration testing remain outstanding.
 - [~] Accessibility check and browser testing — trial checklist was inspected in a browser; missing submission-label associations and the RSS link's accessible name were corrected. A full keyboard, screen-reader and accessibility audit is still needed.
-- [~] Document upgrade and rollback — local recovery and upgrade precautions are documented in [operations.rst](./docs/operations.rst); a host-specific production procedure and rehearsal remain pending.
+- [~] Document upgrade and rollback — local recovery and upgrade precautions are documented in [operations.rst](docs/developers/operations.rst); a host-specific production procedure and rehearsal remain pending.
 - [!] Arrange at least two maintainers — maintainer identities not supplied.
 
 **Acceptance:** not met; production has not been selected or deployed.

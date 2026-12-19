@@ -79,7 +79,8 @@ least one reviewer, not the two independent reviews required by JOSH; an
 editor must ensure the second review is completed and the final JOSH workflow
 must enforce or explicitly verify this before acceptance.
 
-The four draft manuscript templates were tested with synthetic metadata and
+The four earlier draft manuscript templates (since replaced by the single
+hardware paper template, which has not yet been retested) were tested with synthetic metadata and
 a synthetic BibTeX citation using ``openjournals/inara:1.4.0`` on
 ``linux/amd64``, with networking disabled. Each produced a readable PDF and
 parseable JATS XML containing the test title, author, three tags and one
