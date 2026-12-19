@@ -11,7 +11,7 @@ JOSH is a **diamond open access** journal: papers will be free to read, and free
 
 ## How JOSH is run
 
-JOSH is run by volunteers. The infrastructure (website, editorial bot and paper compilation) is based on the open-source software of the [Open Journals](https://www.theoj.org) project, which also runs JOSS. JOSH is an independent initiative and is **not affiliated with Open Journals**. Running costs are currently covered by the founder; any future funding or sponsorship will be disclosed on this page.
+JOSH is run by volunteers. The infrastructure (website, editorial bot and paper compilation) is based on the open-source software of the [Open Journals](https://www.theoj.org) project, which also runs JOSS. JOSH is an independent journal and is **not affiliated with Open Journals**. Running costs are currently covered by the founder; any future funding or sponsorship will be disclosed on this page.
 
 ## Identifiers and indexing
 

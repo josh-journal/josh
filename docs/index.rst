@@ -25,7 +25,7 @@ JOSH is free to publish in and free to read.
 * **Everyone:** :doc:`about/aims-and-scope`, :doc:`about/peer-review` and
   :doc:`about/landscape`.
 
-Contact: ``contact@josh-journal.online``. JOSH is an independent initiative and
+Contact: ``contact@josh-journal.online``. JOSH is an independent journal and
 is not affiliated with Open Journals.
 
 .. toctree::

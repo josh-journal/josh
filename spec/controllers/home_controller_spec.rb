@@ -25,9 +25,9 @@ describe HomeController, type: :controller do
       expect(response.body).to have_link("Questions and feedback", href: "https://github.com/#{Rails.application.settings['github']}/issues")
     end
 
-    it "states that JOSH is an independent initiative" do
+    it "states that JOSH is an independent journal" do
       get :index, format: :html
-      expect(response.body).to include("JOSH is an independent initiative")
+      expect(response.body).to include("JOSH is an independent journal")
     end
 
     it "declares the JOSH favicon and touch icon" do
