@@ -24,4 +24,7 @@ ruby -ruri -e '
 
 bin/rails db:prepare
 bin/rails runner 'Paper.reindex unless Paper.search_index.exists?'
+# A PID file left by an unclean stop survives a container restart. Rails would
+# find its own PID (1) in it and refuse to start. No server runs at this point.
+rm -f /tmp/josh-server.pid
 exec bin/rails server -b 0.0.0.0 -p "${PORT:-3000}" --pid /tmp/josh-server.pid
